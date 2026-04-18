@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Analytics — 3 Prototypes | Mailchimp</title>
+  <style>
+    :root {
+      --mc-yellow: #FFE01B;
+      --mc-teal: #007C89;
+      --mc-teal-hover: #005a64;
+      --mc-text: #241C15;
+      --mc-text-secondary: #6A737C;
+      --mc-border: #E8EAED;
+      --mc-bg: #F7F8FA;
+      --mc-wa-green: #25D366;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Helvetica Neue', -apple-system, Helvetica, Arial, sans-serif;
+      background: var(--mc-bg); color: var(--mc-text);
+      line-height: 1.5; -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .brand-bar { height: 4px; background: var(--mc-yellow); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 64px 32px; }
+    .header { text-align: center; margin-bottom: 48px; }
+    .freddie-logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 18px; font-weight: 700; margin-bottom: 24px;
+    }
+    .freddie {
+      width: 36px; height: 36px; background: var(--mc-text);
+      border-radius: 50%; position: relative;
+    }
+    .freddie::before {
+      content: ''; position: absolute; width: 20px; height: 20px;
+      background: var(--mc-yellow); border-radius: 50%; top: 8px; left: 8px;
+    }
+    h1 {
+      font-size: 44px; font-weight: 700; letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+    .sub {
+      font-size: 17px; color: var(--mc-text-secondary); max-width: 680px;
+      margin: 0 auto 8px;
+    }
+    .tag-wa {
+      display: inline-block; padding: 4px 12px; margin-top: 8px;
+      background: rgba(37,211,102,0.12); color: #13823C;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #fff; border: 1px solid var(--mc-border);
+      border-radius: 16px; padding: 28px; transition: all 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      border-color: var(--mc-teal);
+    }
+    .card-num {
+      font-family: 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 700;
+      color: var(--mc-text-secondary); letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 22px; font-weight: 700; margin-bottom: 4px;
+      letter-spacing: -0.3px;
+    }
+    .card-tag {
+      display: inline-block; padding: 3px 10px; margin-bottom: 12px;
+      background: var(--mc-bg); color: var(--mc-text-secondary);
+      border-radius: 999px; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .card-desc {
+      font-size: 14px; color: var(--mc-text-secondary);
+      margin-bottom: 16px; flex: 1;
+    }
+    .card-meta {
+      display: flex; flex-direction: column; gap: 6px;
+      font-size: 12px; color: var(--mc-text-secondary);
+      margin-bottom: 20px; padding: 12px 0;
+      border-top: 1px solid var(--mc-border);
+      border-bottom: 1px solid var(--mc-border);
+    }
+    .card-meta-row { display: flex; justify-content: space-between; }
+    .card-meta-label { color: var(--mc-text-secondary); }
+    .card-meta-val { color: var(--mc-text); font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 12px 20px;
+      background: var(--mc-teal); color: #fff;
+      border: none; border-radius: 8px;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.15s;
+      width: 100%;
+    }
+    .btn:hover { background: var(--mc-teal-hover); }
+    .btn.locked { background: var(--mc-bg); color: var(--mc-text-secondary); cursor: not-allowed; }
+    .btn.locked:hover { background: var(--mc-bg); }
+
+    .footer { margin-top: 48px; text-align: center; font-size: 13px; color: var(--mc-text-secondary); }
+    .footer a { color: var(--mc-teal); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <div class="wrap">
+    <div class="header">
+      <div class="freddie-logo"><div class="freddie"></div> Mailchimp</div>
+      <h1>WhatsApp Analytics</h1>
+      <p class="sub">Three interaction paradigms for the same 48-metric data model.<br>Same filters. Same truth. Three philosophies of insight.</p>
+      <div class="tag-wa">✦ Design exploration · April 2026</div>
+    </div>
+
+    <div class="grid">
+      <!-- Classic -->
+      <div class="card">
+        <div class="card-num">01 / CLASSIC</div>
+        <div class="card-title">Classic Dashboard</div>
+        <span class="card-tag">Power View</span>
+        <p class="card-desc">Every metric visible. Seven numbered sections, dense charts, filter-driven breakdowns. For analysts who want full visibility without intermediation.</p>
+        <div class="card-meta">
+          <div class="card-meta-row"><span class="card-meta-label">Primary user</span><span class="card-meta-val">Analysts · Ops</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Info density</span><span class="card-meta-val">High — everything visible</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Time to insight</span><span class="card-meta-val">30s–5min</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Against market</span><span class="card-meta-val">Parity with best BI</span></div>
+        </div>
+        <a class="btn" href="prototype-1-classic/">Open Classic Dashboard →</a>
+      </div>
+
+      <!-- Hybrid -->
+      <div class="card">
+        <div class="card-num">02 / HYBRID SPARKLE</div>
+        <div class="card-title">Hybrid Sparkle</div>
+        <span class="card-tag">Guided Explorer</span>
+        <p class="card-desc">Lean above-the-fold view. ✦ sparkle chips open a right-side rail with a narrative, viz, and follow-up prompts. For marketers who want insights without dashboarding.</p>
+        <div class="card-meta">
+          <div class="card-meta-row"><span class="card-meta-label">Primary user</span><span class="card-meta-val">Marketers · PMs</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Info density</span><span class="card-meta-val">Medium — chips + rails</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Time to insight</span><span class="card-meta-val">10s–2min</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Against market</span><span class="card-meta-val">Ahead of Klaviyo/Braze</span></div>
+        </div>
+        <a class="btn" href="prototype-2-hybrid/">Open Hybrid Sparkle →</a>
+      </div>
+
+      <!-- Agent -->
+      <div class="card">
+        <div class="card-num">03 / FULL AGENT</div>
+        <div class="card-title">Full Agent Mode</div>
+        <span class="card-tag">Conversational Analyst</span>
+        <p class="card-desc">Snapshot on top. Conversation below. Proactive briefing on load, tool-chained responses, action-capable chips. For execs triaging, not analyzing.</p>
+        <div class="card-meta">
+          <div class="card-meta-row"><span class="card-meta-label">Primary user</span><span class="card-meta-val">Execs · Operators</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Info density</span><span class="card-meta-val">Low upfront, unbounded</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Time to insight</span><span class="card-meta-val">5s (proactive)</span></div>
+          <div class="card-meta-row"><span class="card-meta-label">Against market</span><span class="card-meta-val">Category-defining</span></div>
+        </div>
+        <a class="btn" href="prototype-3-agent/">Open Full Agent →</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      Built by <a href="#">Deepak Prabhakara</a> · Based on the April 2026 WhatsApp Three Build Plans · All 3 prototypes share the same underlying data model
+    </div>
+  </div>
+</body>
+</html>

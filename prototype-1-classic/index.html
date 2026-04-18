@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Analytics — Classic Dashboard | Mailchimp</title>
+  <style>
+    /* ========================= Mailchimp Design Tokens ========================= */
+    :root {
+      --mc-yellow: #FFE01B;
+      --mc-teal: #007C89;
+      --mc-teal-hover: #005a64;
+      --mc-text: #241C15;
+      --mc-text-secondary: #6A737C;
+      --mc-text-tertiary: #9AA0A6;
+      --mc-border: #E8EAED;
+      --mc-border-strong: #D1D5DB;
+      --mc-bg: #F7F8FA;
+      --mc-card-bg: #FFFFFF;
+      --mc-sidebar-bg: #FFFFFF;
+      --mc-hover: #F0F2F5;
+
+      --mc-success: #1AAB68;
+      --mc-success-soft: #D1E9CE;
+      --mc-success-text: #007A3D;
+      --mc-danger: #D13438;
+      --mc-danger-soft: #FADCD4;
+      --mc-danger-text: #C83B27;
+      --mc-warning: #F57C00;
+      --mc-warning-soft: #FFE7C2;
+      --mc-warning-text: #8A4B00;
+
+      --mc-wa-green: #25D366;
+      --mc-chart-blue: #0070D2;
+      --mc-chart-purple: #A78BFA;
+      --mc-chart-pink: #EC4899;
+      --mc-chart-teal: #00B2A9;
+      --mc-chart-orange: #F57C00;
+      --mc-chart-gray: #E8EAED;
+
+      --mc-font: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mc-mono: 'SF Mono', Menlo, Monaco, Consolas, 'Courier New', monospace;
+
+      --mc-radius: 8px;
+      --mc-radius-sm: 6px;
+      --mc-radius-lg: 12px;
+      --mc-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.03);
+      --mc-shadow-lg: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--mc-font);
+      background: var(--mc-bg);
+      color: var(--mc-text);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================= Yellow Brand Bar ========================= */
+    .brand-bar {
+      height: 4px;
+      background: var(--mc-yellow);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    /* ========================= App Shell ========================= */
+    .app { display: flex; min-height: calc(100vh - 4px); }
+
+    /* ----- Sidebar ----- */
+    .sidebar {
+      width: 240px;
+      background: var(--mc-sidebar-bg);
+      border-right: 1px solid var(--mc-border);
+      padding: 16px 12px;
+      position: sticky; top: 4px; height: calc(100vh - 4px);
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .logo-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px 16px;
+    }
+    .freddie {
+      width: 32px; height: 32px;
+      background: var(--mc-text);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .freddie::before {
+      content: ''; position: absolute;
+      width: 18px; height: 18px; background: var(--mc-yellow);
+      border-radius: 50%; top: 7px; left: 7px;
+    }
+    .freddie::after {
+      content: '✦'; position: absolute;
+      font-size: 10px; color: var(--mc-text);
+      top: 9px; left: 11px; font-weight: 700;
+    }
+    .create-btn {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%; padding: 10px 14px;
+      background: #fff; color: var(--mc-text);
+      border: 1px solid var(--mc-border-strong);
+      border-radius: 999px;
+      font-family: var(--mc-font); font-size: 14px; font-weight: 500;
+      cursor: pointer; margin-bottom: 16px;
+      transition: all 0.15s;
+    }
+    .create-btn:hover { background: var(--mc-hover); }
+    .create-btn svg { width: 16px; height: 16px; }
+
+    .nav { list-style: none; }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 12px; margin: 1px 0;
+      border-radius: var(--mc-radius-sm);
+      color: var(--mc-text); cursor: pointer;
+      font-size: 14px; font-weight: 500;
+      text-decoration: none;
+      transition: background 0.1s;
+    }
+    .nav-item:hover { background: var(--mc-hover); }
+    .nav-item.active { background: var(--mc-text); color: #fff; }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-sub {
+      padding-left: 42px; margin: 0;
+      list-style: none;
+    }
+    .nav-sub .nav-item {
+      padding: 6px 12px; font-size: 13px; font-weight: 400;
+      color: var(--mc-text-secondary);
+    }
+    .nav-sub .nav-item.active { background: transparent; color: var(--mc-teal); font-weight: 600; }
+
+    /* ----- Top Header ----- */
+    .topbar {
+      display: flex; align-items: center; gap: 16px;
+      padding: 12px 24px;
+      background: #fff;
+      border-bottom: 1px solid var(--mc-border);
+      position: sticky; top: 4px; z-index: 50;
+    }
+    .search {
+      flex: 1; max-width: 640px; margin: 0 auto;
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px;
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius);
+      font-size: 14px; color: var(--mc-text-secondary);
+    }
+    .search svg { width: 16px; height: 16px; }
+    .expert-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px;
+      background: #fff; color: var(--mc-text);
+      border: 1px solid var(--mc-border-strong);
+      border-radius: var(--mc-radius);
+      font-family: var(--mc-font); font-size: 13px; font-weight: 500;
+      cursor: pointer;
+      position: relative;
+    }
+    .expert-badge {
+      position: absolute; top: -4px; right: -4px;
+      width: 18px; height: 18px;
+      background: var(--mc-danger); color: #fff;
+      border-radius: 50%;
+      font-size: 11px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ----- Main Content ----- */
+    .main {
+      flex: 1; display: flex; flex-direction: column;
+      min-width: 0;
+    }
+    .content { padding: 24px 32px; max-width: 1600px; width: 100%; }
+
+    /* ----- Breadcrumb + Page Header ----- */
+    .breadcrumb {
+      font-size: 13px; color: var(--mc-teal);
+      margin-bottom: 4px; cursor: pointer;
+    }
+    .breadcrumb:hover { text-decoration: underline; }
+    .page-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+    }
+    .page-title {
+      font-size: 28px; font-weight: 600; color: var(--mc-text);
+      letter-spacing: -0.3px;
+    }
+    .page-title .campaign-select {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-left: 8px; padding: 4px 10px;
+      background: #fff; border: 1px solid var(--mc-border-strong);
+      border-radius: var(--mc-radius); font-size: 15px; font-weight: 500;
+      cursor: pointer;
+    }
+    .page-actions { display: flex; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--mc-radius);
+      font-family: var(--mc-font); font-size: 13px; font-weight: 500;
+      cursor: pointer; border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .btn-secondary { background: #fff; border-color: var(--mc-border-strong); color: var(--mc-text); }
+    .btn-secondary:hover { background: var(--mc-hover); }
+    .btn-primary { background: var(--mc-teal); color: #fff; border-color: var(--mc-teal); }
+    .btn-primary:hover { background: var(--mc-teal-hover); }
+
+    /* ----- Filter Bar (sticky) ----- */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 12px 16px;
+      background: #fff;
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius);
+      margin-bottom: 20px;
+      position: sticky; top: 70px; z-index: 40;
+      box-shadow: var(--mc-shadow);
+    }
+    .filter-label {
+      font-size: 11px; color: var(--mc-text-tertiary);
+      text-transform: uppercase; letter-spacing: 0.4px;
+      align-self: center; margin-right: 4px;
+    }
+    .filter-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      background: var(--mc-bg); color: var(--mc-text);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius);
+      font-size: 13px; font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-pill:hover { border-color: var(--mc-border-strong); }
+    .filter-pill svg { width: 12px; height: 12px; color: var(--mc-text-tertiary); }
+
+    /* ----- Sections ----- */
+    .section {
+      background: #fff;
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--mc-shadow);
+    }
+    .section-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-num {
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 6px;
+      font-family: var(--mc-mono); font-size: 13px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sn-1 { background: #E8F4F5; color: var(--mc-teal); }
+    .sn-2 { background: #E3F0FB; color: var(--mc-chart-blue); }
+    .sn-3 { background: #F0E9FD; color: #7C3AED; }
+    .sn-4 { background: #FDE7F3; color: var(--mc-chart-pink); }
+    .sn-5 { background: #FFE7C2; color: var(--mc-warning-text); }
+    .sn-6 { background: #FADCD4; color: var(--mc-danger-text); }
+    .sn-7 { background: #E6F6F3; color: var(--mc-chart-teal); }
+    .section-title {
+      font-size: 18px; font-weight: 600; color: var(--mc-text); letter-spacing: -0.2px;
+    }
+    .section-subtitle {
+      font-size: 12px; color: var(--mc-text-secondary); margin-top: 2px;
+    }
+
+    /* ----- KPI Card ----- */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+    .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .kpi-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .kpi-card {
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius);
+      min-width: 0;
+    }
+    .kpi-label {
+      font-size: 11px; color: var(--mc-text-secondary);
+      text-transform: uppercase; letter-spacing: 0.3px;
+      display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+    }
+    .kpi-label .info {
+      width: 13px; height: 13px; border: 1px solid var(--mc-border-strong);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 9px; color: var(--mc-text-tertiary); cursor: help;
+    }
+    .kpi-value {
+      font-family: var(--mc-mono); font-size: 24px; font-weight: 700;
+      color: var(--mc-text); line-height: 1.1; margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+    .kpi-sub {
+      font-size: 12px; color: var(--mc-text-secondary); margin-bottom: 6px;
+    }
+    .kpi-trend {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 12px; font-weight: 600;
+    }
+    .trend-up { color: var(--mc-success); }
+    .trend-down { color: var(--mc-danger); }
+    .trend-flat { color: var(--mc-text-tertiary); }
+    .kpi-tag {
+      display: inline-block; padding: 2px 8px; margin-top: 6px;
+      background: var(--mc-bg); color: var(--mc-text-secondary);
+      border-radius: 10px; font-size: 11px; font-weight: 500;
+    }
+    .tag-success { background: var(--mc-success-soft); color: var(--mc-success-text); }
+    .tag-danger  { background: var(--mc-danger-soft);  color: var(--mc-danger-text); }
+    .tag-warning { background: var(--mc-warning-soft); color: var(--mc-warning-text); }
+    .tag-wa      { background: rgba(37,211,102,0.12);  color: #13823C; }
+
+    /* ----- Funnel ----- */
+    .funnel-row {
+      display: flex; align-items: flex-end;
+      gap: 0; margin-top: 8px;
+    }
+    .funnel-stage {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      position: relative;
+    }
+    .stage-bar {
+      width: 100%; max-width: 180px;
+      background: var(--mc-teal);
+      border-radius: 8px 8px 2px 2px;
+      position: relative;
+      transition: height 0.8s ease-out;
+    }
+    .stage-label {
+      font-size: 11px; color: var(--mc-text-secondary);
+      text-transform: uppercase; letter-spacing: 0.4px;
+      margin-top: 8px; font-weight: 500;
+    }
+    .stage-value {
+      font-family: var(--mc-mono); font-size: 18px; font-weight: 700;
+      color: var(--mc-text); margin-top: 4px;
+    }
+    .stage-sub {
+      font-size: 11px; color: var(--mc-text-tertiary);
+      font-family: var(--mc-mono); margin-top: 2px;
+    }
+    .funnel-drop {
+      position: absolute; top: -24px;
+      background: var(--mc-danger-soft); color: var(--mc-danger-text);
+      padding: 2px 8px; border-radius: 10px;
+      font-size: 11px; font-weight: 600;
+    }
+
+    /* ----- Metric Bar ----- */
+    .metric-bar-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--mc-border);
+    }
+    .metric-bar-row:last-child { border-bottom: none; }
+    .metric-bar-label {
+      flex: 0 0 180px;
+      font-size: 13px; color: var(--mc-text);
+    }
+    .metric-bar-track {
+      flex: 1; height: 8px;
+      background: var(--mc-bg); border-radius: 4px;
+      position: relative; overflow: hidden;
+    }
+    .metric-bar-fill {
+      height: 100%; border-radius: 4px;
+      background: var(--mc-chart-blue);
+      transition: width 0.8s ease-out;
+    }
+    .metric-bar-value {
+      font-family: var(--mc-mono); font-weight: 600;
+      font-size: 13px; flex: 0 0 100px; text-align: right;
+    }
+
+    /* ----- Tabs ----- */
+    .tabs {
+      display: flex; gap: 4px;
+      border-bottom: 1px solid var(--mc-border);
+      margin-bottom: 16px;
+    }
+    .tab {
+      padding: 8px 14px; border-bottom: 2px solid transparent;
+      font-size: 13px; font-weight: 500; color: var(--mc-text-secondary);
+      cursor: pointer; background: transparent; border-left: 0; border-right: 0; border-top: 0;
+    }
+    .tab:hover { color: var(--mc-text); }
+    .tab.active { color: var(--mc-teal); border-bottom-color: var(--mc-teal); font-weight: 600; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ----- Table ----- */
+    .table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .table th {
+      text-align: left; padding: 10px 12px;
+      background: var(--mc-bg); color: var(--mc-text-secondary);
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--mc-border);
+    }
+    .table td {
+      padding: 12px; border-bottom: 1px solid var(--mc-border);
+      vertical-align: middle;
+    }
+    .table tr:hover td { background: var(--mc-bg); }
+    .table .num { font-family: var(--mc-mono); text-align: right; font-weight: 600; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .dot-green { background: var(--mc-success); }
+    .dot-yellow { background: var(--mc-warning); }
+    .dot-red { background: var(--mc-danger); }
+    .link-action {
+      color: var(--mc-teal); font-weight: 500; cursor: pointer; font-size: 12px;
+    }
+    .link-action:hover { text-decoration: underline; }
+
+    /* ----- Alert Card ----- */
+    .alert-card {
+      display: flex; gap: 12px;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid var(--mc-border);
+      border-left: 3px solid var(--mc-warning);
+      border-radius: var(--mc-radius);
+      margin-bottom: 10px;
+    }
+    .alert-card.danger { border-left-color: var(--mc-danger); }
+    .alert-card.success { border-left-color: var(--mc-success); }
+    .alert-card.info { border-left-color: var(--mc-chart-blue); }
+    .alert-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+    .alert-icon.warning { background: var(--mc-warning-soft); color: var(--mc-warning-text); }
+    .alert-icon.danger { background: var(--mc-danger-soft); color: var(--mc-danger-text); }
+    .alert-icon.success { background: var(--mc-success-soft); color: var(--mc-success-text); }
+    .alert-icon.info { background: #E3F0FB; color: var(--mc-chart-blue); }
+    .alert-body { flex: 1; min-width: 0; }
+    .alert-title { font-weight: 600; margin-bottom: 2px; font-size: 14px; }
+    .alert-text { font-size: 13px; color: var(--mc-text-secondary); margin-bottom: 6px; }
+    .alert-meta {
+      display: flex; gap: 16px; align-items: center;
+      font-size: 12px; color: var(--mc-text-tertiary);
+    }
+    .alert-actions { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
+
+    /* ----- Two column layouts ----- */
+    .two-col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .col-title {
+      font-size: 14px; font-weight: 600;
+      color: var(--mc-text); margin-bottom: 12px;
+    }
+
+    /* ----- Pills / Segmented Control ----- */
+    .segmented {
+      display: inline-flex; background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius); padding: 2px;
+    }
+    .seg-btn {
+      padding: 6px 12px;
+      background: transparent; border: none;
+      font-family: var(--mc-font); font-size: 12px; font-weight: 500;
+      color: var(--mc-text-secondary); cursor: pointer;
+      border-radius: 6px;
+    }
+    .seg-btn.active { background: #fff; color: var(--mc-text); box-shadow: var(--mc-shadow); }
+
+    /* ----- Bounce Reason List ----- */
+    .reason-list { display: flex; flex-direction: column; gap: 2px; }
+    .reason-row {
+      display: grid; grid-template-columns: 200px 1fr 80px;
+      align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--mc-border);
+    }
+    .reason-row:last-child { border-bottom: none; }
+    .reason-track {
+      height: 22px; background: var(--mc-bg); border-radius: 4px;
+      overflow: hidden; position: relative;
+    }
+    .reason-fill {
+      height: 100%; display: flex; align-items: center; padding-left: 8px;
+      color: #fff; font-size: 11px; font-weight: 600;
+      font-family: var(--mc-mono);
+    }
+
+    /* ----- Mini chart for channel health ----- */
+    .spark {
+      height: 36px; display: flex; align-items: flex-end; gap: 2px;
+      padding: 4px 0;
+    }
+    .spark-bar {
+      flex: 1; background: var(--mc-chart-teal); border-radius: 2px 2px 0 0;
+      opacity: 0.85;
+    }
+
+    /* Global misc */
+    .muted { color: var(--mc-text-secondary); }
+    .small { font-size: 12px; }
+    .mono { font-family: var(--mc-mono); }
+    .mt-sm { margin-top: 10px; }
+    .mt-md { margin-top: 16px; }
+    .hr { height: 1px; background: var(--mc-border); margin: 16px 0; }
+
+    /* Legend */
+    .legend { display: flex; gap: 16px; font-size: 12px; color: var(--mc-text-secondary); }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-sq { width: 10px; height: 10px; border-radius: 2px; }
+
+    /* Mode switcher (top-right) */
+    .mode-switch {
+      position: fixed; bottom: 24px; right: 24px;
+      background: #fff; border: 1px solid var(--mc-border);
+      border-radius: 999px; padding: 4px;
+      display: flex; gap: 2px;
+      box-shadow: var(--mc-shadow-lg);
+      z-index: 200;
+    }
+    .mode-btn {
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      border: none; background: transparent;
+      color: var(--mc-text-secondary);
+    }
+    .mode-btn.active { background: var(--mc-text); color: #fff; }
+    .mode-btn:hover:not(.active) { background: var(--mc-hover); color: var(--mc-text); }
+  </style>
+</head>
+<body>
+  <div class="brand-bar"></div>
+
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+      <div class="logo-row">
+        <div class="freddie"></div>
+        <div style="font-weight: 700; font-size: 16px;">Mailchimp</div>
+      </div>
+
+      <button class="create-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Create
+      </button>
+
+      <ul class="nav">
+        <li class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+          Home
+        </li>
+        <li class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-7v16l-18-4z"/></svg>
+          Campaigns
+        </li>
+        <ul class="nav-sub">
+          <li class="nav-item active">WhatsApp reports</li>
+          <li class="nav-item">Campaign Manager</li>
+        </ul>
+        <li class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Automations
+        </li>
+        <li class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          SMS
+        </li>
+        <li class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+          Forms
+        </li>
+        <li class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M21 21v-2a6 6 0 0 0-6-6"/></svg>
+          Audience
+        </li>
+        <li class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          Analytics
+        </li>
+        <ul class="nav-sub">
+          <li class="nav-item">Audience analytics</li>
+          <li class="nav-item">Conversion insights</li>
+          <li class="nav-item">Custom reports</li>
+        </ul>
+        <li class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16"/></svg>
+          Content
+        </li>
+        <li class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Integrations
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <div class="main">
+      <!-- Top header -->
+      <div class="topbar">
+        <div style="width: 120px;"></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          Search Mailchimp
+        </div>
+        <button class="expert-btn">
+          Live expert help
+          <span class="expert-badge">3</span>
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+        <!-- Breadcrumb + Page Header -->
+        <div class="breadcrumb">All campaigns</div>
+        <div class="page-header">
+          <div>
+            <div class="page-title">
+              WhatsApp report
+              <span class="campaign-select">
+                The Fall Edit
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </div>
+            <div class="muted small mt-sm">
+              Sent on Oct 14, 2026 at 9:30 AM · 12,450 recipients · Template <span class="mono" style="background:var(--mc-bg); padding: 1px 6px; border-radius: 4px;">fall_edit_v2</span>
+            </div>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Export
+            </button>
+            <button class="btn btn-secondary">Switch report ▾</button>
+            <button class="btn btn-primary">Actions ▾</button>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-label">Filters</div>
+          <div class="filter-pill">📅 Last 30 days <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="filter-pill">Segment: All subscribers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="filter-pill">Country: All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="filter-pill">Template: All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="filter-pill">Format: All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="filter-pill">Device: All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div style="flex: 1"></div>
+          <div class="small muted" style="align-self: center;">🔵 Bot filtering on</div>
+        </div>
+
+        <!-- ======================= Section 1 — Campaign Pulse ======================= -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num sn-1">01</div>
+            <div>
+              <div class="section-title">Campaign Pulse</div>
+              <div class="section-subtitle">How the campaign is tracking at a glance — funnel + 6 hero KPIs</div>
+            </div>
+            <div style="margin-left: auto;" class="segmented">
+              <button class="seg-btn active">Campaign</button>
+              <button class="seg-btn">Day</button>
+              <button class="seg-btn">Week</button>
+              <button class="seg-btn">Month</button>
+            </div>
+          </div>
+
+          <!-- Funnel -->
+          <div style="margin-bottom: 20px;">
+            <div class="funnel-row" style="height: 170px;">
+              <div class="funnel-stage">
+                <div class="stage-bar" style="height: 100%; background: var(--mc-chart-blue);"></div>
+                <div class="stage-label">Sent</div>
+                <div class="stage-value">12,450</div>
+                <div class="stage-sub">100%</div>
+              </div>
+              <div class="funnel-stage">
+                <div class="stage-bar" style="height: 97%; background: #338fd8;"></div>
+                <div class="stage-label">Delivered</div>
+                <div class="stage-value">12,077</div>
+                <div class="stage-sub">97.0%</div>
+              </div>
+              <div class="funnel-stage">
+                <div class="stage-bar" style="height: 81%; background: #5dafe0;"></div>
+                <div class="stage-label">Read</div>
+                <div class="stage-value">9,783</div>
+                <div class="stage-sub">81.0%</div>
+              </div>
+              <div class="funnel-stage">
+                <div class="stage-bar" style="height: 32%; background: var(--mc-chart-teal);"></div>
+                <div class="stage-label">Clicked</div>
+                <div class="stage-value">3,137</div>
+                <div class="stage-sub">32.1%</div>
+                <div class="funnel-drop">▼ 48pp drop</div>
+              </div>
+              <div class="funnel-stage">
+                <div class="stage-bar" style="height: 14%; background: var(--mc-wa-green);"></div>
+                <div class="stage-label">Converted</div>
+                <div class="stage-value">1,718</div>
+                <div class="stage-sub">17.7% of click</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Hero KPIs -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Read Rate <span class="info">i</span></div>
+              <div class="kpi-value">81.0%</div>
+              <div class="kpi-sub">9,783 of 12,077 delivered</div>
+              <div class="kpi-trend trend-up">▲ 12.4pp vs. industry</div>
+              <div class="kpi-tag tag-wa">Best-in-class</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Click Rate <span class="info">i</span></div>
+              <div class="kpi-value">32.1%</div>
+              <div class="kpi-sub">3,137 of 9,783 reads</div>
+              <div class="kpi-trend trend-up">▲ 4.2pp vs. last</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Conversion Rate <span class="info">i</span></div>
+              <div class="kpi-value">17.7%</div>
+              <div class="kpi-sub">1,718 of 9,783 reads</div>
+              <div class="kpi-trend trend-up">▲ 2.1pp vs. last</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Revenue <span class="info">i</span></div>
+              <div class="kpi-value">$48.2K</div>
+              <div class="kpi-sub">from 1,718 orders</div>
+              <div class="kpi-trend trend-up">▲ 18.3%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">ROWS <span class="info">i</span></div>
+              <div class="kpi-value">8.4×</div>
+              <div class="kpi-sub">Revenue per WA spend</div>
+              <div class="kpi-trend trend-up">▲ 1.2× vs. last</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Unsub Rate <span class="info">i</span></div>
+              <div class="kpi-value">0.6%</div>
+              <div class="kpi-sub">72 of 12,077 delivered</div>
+              <div class="kpi-trend trend-down">▼ 0.1pp vs. last</div>
+              <div class="kpi-tag tag-success">Healthy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================= Section 2 — Delivery & Reach ======================= -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num sn-2">02</div>
+            <div>
+              <div class="section-title">Delivery & Reach</div>
+              <div class="section-subtitle">Message delivery health + bounce breakdown</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <!-- Left: Delivery KPIs -->
+            <div>
+              <div class="col-title">Core delivery metrics</div>
+              <div class="kpi-grid cols-4" style="grid-template-columns: 1fr 1fr;">
+                <div class="kpi-card">
+                  <div class="kpi-label">Delivery Rate</div>
+                  <div class="kpi-value">97.0%</div>
+                  <div class="kpi-sub">12,077 delivered</div>
+                  <div class="kpi-trend trend-up">▲ 0.8pp</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Delivered</div>
+                  <div class="kpi-value">12,077</div>
+                  <div class="kpi-sub">of 12,450 sent</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Bounce Rate</div>
+                  <div class="kpi-value">3.0%</div>
+                  <div class="kpi-sub">373 bounces</div>
+                  <div class="kpi-trend trend-up">▼ 0.8pp (better)</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Hard Bounce</div>
+                  <div class="kpi-value">1.4%</div>
+                  <div class="kpi-sub">170 invalid numbers</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Soft Bounce</div>
+                  <div class="kpi-value">1.6%</div>
+                  <div class="kpi-sub">203 temporary</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Time to Deliver (p50)</div>
+                  <div class="kpi-value">1.2s</div>
+                  <div class="kpi-sub">median latency</div>
+                  <div class="kpi-trend trend-flat">● stable</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Bounce Reasons -->
+            <div>
+              <div class="col-title">Bounce reasons</div>
+              <div class="reason-list">
+                <div class="reason-row">
+                  <div>Invalid number</div>
+                  <div class="reason-track"><div class="reason-fill" style="width: 45%; background: var(--mc-chart-blue);">170 · 45%</div></div>
+                  <div class="mono small muted">45.6%</div>
+                </div>
+                <div class="reason-row">
+                  <div>Not on WhatsApp</div>
+                  <div class="reason-track"><div class="reason-fill" style="width: 26%; background: var(--mc-chart-purple);">98 · 26%</div></div>
+                  <div class="mono small muted">26.3%</div>
+                </div>
+                <div class="reason-row">
+                  <div>Recipient blocked</div>
+                  <div class="reason-track"><div class="reason-fill" style="width: 14%; background: var(--mc-chart-pink);">52 · 14%</div></div>
+                  <div class="mono small muted">13.9%</div>
+                </div>
+                <div class="reason-row">
+                  <div>Template rejected</div>
+                  <div class="reason-track"><div class="reason-fill" style="width: 8%; background: var(--mc-warning);">30 · 8%</div></div>
+                  <div class="mono small muted">8.0%</div>
+                </div>
+                <div class="reason-row">
+                  <div>Rate limited</div>
+                  <div class="reason-track"><div class="reason-fill" style="width: 5%; background: var(--mc-chart-teal);">18 · 5%</div></div>
+                  <div class="mono small muted">4.8%</div>
+                </div>
+                <div class="reason-row">
+                  <div>Other</div>
+                  <div class="reason-track"><div class="reason-fill" style="width: 1%; background: #999;">5 · 1%</div></div>
+                  <div class="mono small muted">1.3%</div>
+                </div>
+              </div>
+
+              <div class="alert-card warning mt-md" style="margin-bottom: 0;">
+                <div class="alert-icon warning">⚠</div>
+                <div class="alert-body">
+                  <div class="alert-title">Hard bounce above 1% threshold</div>
+                  <div class="alert-text">Meta's policy flags senders over 1.5% invalid rate. Scrub list before next send.</div>
+                </div>
+                <div class="alert-actions"><button class="btn btn-secondary small">Scrub list</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================= Section 3 — Engagement Deep Dive ======================= -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num sn-3">03</div>
+            <div>
+              <div class="section-title">Engagement Deep Dive</div>
+              <div class="section-subtitle">Read, click, reply, and media engagement across 4 dimensions</div>
+            </div>
+          </div>
+
+          <div class="tabs" id="eng-tabs">
+            <button class="tab active" data-tab="eng-overview">Overview</button>
+            <button class="tab" data-tab="eng-interactive">Interactive Elements</button>
+            <button class="tab" data-tab="eng-replies">Replies & Sentiment</button>
+            <button class="tab" data-tab="eng-media">Media</button>
+          </div>
+
+          <!-- Tab: Overview -->
+          <div class="tab-panel active" id="eng-overview">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Read Rate</div>
+                <div class="kpi-value">81.0%</div>
+                <div class="kpi-trend trend-up">▲ 1.2pp</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">True Read Rate*</div>
+                <div class="kpi-value">74.2%</div>
+                <div class="kpi-sub">Excl. silent reads</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Open Velocity</div>
+                <div class="kpi-value">3m 14s</div>
+                <div class="kpi-sub">Median time to open</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Click-through Rate</div>
+                <div class="kpi-value">32.1%</div>
+                <div class="kpi-trend trend-up">▲ 4.2pp</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Clicks per Opener</div>
+                <div class="kpi-value">1.6</div>
+                <div class="kpi-sub">Multi-click rate 34%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Unread Rate</div>
+                <div class="kpi-value">19.0%</div>
+                <div class="kpi-sub">2,294 unread</div>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+            <div class="col-title">Reads by hour (first 24h)</div>
+            <div class="spark" style="height: 80px; gap: 3px;">
+              <div class="spark-bar" style="height: 20%"></div>
+              <div class="spark-bar" style="height: 55%"></div>
+              <div class="spark-bar" style="height: 90%; background: var(--mc-wa-green);"></div>
+              <div class="spark-bar" style="height: 100%; background: var(--mc-wa-green);"></div>
+              <div class="spark-bar" style="height: 80%"></div>
+              <div class="spark-bar" style="height: 60%"></div>
+              <div class="spark-bar" style="height: 45%"></div>
+              <div class="spark-bar" style="height: 35%"></div>
+              <div class="spark-bar" style="height: 28%"></div>
+              <div class="spark-bar" style="height: 22%"></div>
+              <div class="spark-bar" style="height: 18%"></div>
+              <div class="spark-bar" style="height: 14%"></div>
+              <div class="spark-bar" style="height: 10%"></div>
+              <div class="spark-bar" style="height: 8%"></div>
+              <div class="spark-bar" style="height: 7%"></div>
+              <div class="spark-bar" style="height: 6%"></div>
+              <div class="spark-bar" style="height: 5%"></div>
+              <div class="spark-bar" style="height: 4%"></div>
+              <div class="spark-bar" style="height: 3%"></div>
+              <div class="spark-bar" style="height: 3%"></div>
+              <div class="spark-bar" style="height: 2%"></div>
+              <div class="spark-bar" style="height: 2%"></div>
+              <div class="spark-bar" style="height: 2%"></div>
+              <div class="spark-bar" style="height: 2%"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 4px;" class="small muted mono">
+              <span>Send+0h</span><span>+6h</span><span>+12h</span><span>+18h</span><span>+24h</span>
+            </div>
+          </div>
+
+          <!-- Tab: Interactive Elements -->
+          <div class="tab-panel" id="eng-interactive">
+            <div class="kpi-grid cols-4">
+              <div class="kpi-card">
+                <div class="kpi-label">Button CTR</div>
+                <div class="kpi-value">38.4%</div>
+                <div class="kpi-sub">Quick reply buttons</div>
+                <div class="kpi-trend trend-up">▲ 6.0pp</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">List Interaction</div>
+                <div class="kpi-value">24.9%</div>
+                <div class="kpi-sub">Interactive list tap</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">CTA URL CTR</div>
+                <div class="kpi-value">21.7%</div>
+                <div class="kpi-sub">URL button clicks</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Catalog Views</div>
+                <div class="kpi-value">1,402</div>
+                <div class="kpi-sub">Product browses</div>
+                <div class="kpi-trend trend-up">▲ 14%</div>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+            <div class="col-title">Top interactive elements</div>
+            <div class="reason-list">
+              <div class="reason-row">
+                <div>Button: "Shop now"</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 60%; background: var(--mc-chart-blue);">1,880 · 60%</div></div>
+                <div class="mono small muted">60.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>Button: "See the edit"</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 24%; background: var(--mc-chart-purple);">752 · 24%</div></div>
+                <div class="mono small muted">24.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>List item: "Living"</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 9%; background: var(--mc-chart-pink);">282 · 9%</div></div>
+                <div class="mono small muted">9.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>List item: "Bedroom"</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 5%; background: var(--mc-chart-teal);">157 · 5%</div></div>
+                <div class="mono small muted">5.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>URL: footer link</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 2%; background: #999;">66 · 2%</div></div>
+                <div class="mono small muted">2.0%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Replies & Sentiment -->
+          <div class="tab-panel" id="eng-replies">
+            <div class="kpi-grid cols-4">
+              <div class="kpi-card">
+                <div class="kpi-label">Reply Rate</div>
+                <div class="kpi-value">8.3%</div>
+                <div class="kpi-sub">1,002 replies</div>
+                <div class="kpi-trend trend-up">▲ 1.4pp</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Positive Sentiment</div>
+                <div class="kpi-value">67%</div>
+                <div class="kpi-sub">672 of 1,002</div>
+                <div class="kpi-tag tag-success">Above baseline</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Neutral</div>
+                <div class="kpi-value">24%</div>
+                <div class="kpi-sub">240 replies</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Negative</div>
+                <div class="kpi-value">9%</div>
+                <div class="kpi-sub">90 replies</div>
+                <div class="kpi-tag tag-warning">Review</div>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+            <div class="col-title">Reply intent breakdown</div>
+            <div class="reason-list">
+              <div class="reason-row">
+                <div>Question about product</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 42%; background: var(--mc-chart-blue);">421 · 42%</div></div>
+                <div class="mono small muted">42.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>Positive affirmation</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 25%; background: var(--mc-success);">250 · 25%</div></div>
+                <div class="mono small muted">25.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>Shipping / order inquiry</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 15%; background: var(--mc-chart-teal);">150 · 15%</div></div>
+                <div class="mono small muted">15.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>Unsubscribe request</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 9%; background: var(--mc-warning);">90 · 9%</div></div>
+                <div class="mono small muted">9.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>Complaint / negative</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 6%; background: var(--mc-danger);">60 · 6%</div></div>
+                <div class="mono small muted">6.0%</div>
+              </div>
+              <div class="reason-row">
+                <div>Other / uncategorized</div>
+                <div class="reason-track"><div class="reason-fill" style="width: 3%; background: #999;">31 · 3%</div></div>
+                <div class="mono small muted">3.0%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Media -->
+          <div class="tab-panel" id="eng-media">
+            <div class="kpi-grid cols-4">
+              <div class="kpi-card">
+                <div class="kpi-label">Image Load Rate</div>
+                <div class="kpi-value">94.1%</div>
+                <div class="kpi-sub">Hero image rendered</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Video Play Rate</div>
+                <div class="kpi-value">31.8%</div>
+                <div class="kpi-sub">Of readers who played</div>
+                <div class="kpi-trend trend-up">▲ 7.1pp</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Video Completion</div>
+                <div class="kpi-value">62%</div>
+                <div class="kpi-sub">Watched to end</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Media Forward Rate</div>
+                <div class="kpi-value">4.2%</div>
+                <div class="kpi-sub">Forwarded to contacts</div>
+                <div class="kpi-tag tag-wa">Viral signal</div>
+              </div>
+            </div>
+            <div class="hr"></div>
+            <div class="col-title">Media asset performance</div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Asset</th><th>Type</th><th class="num">Loads</th><th class="num">Plays</th>
+                  <th class="num">Completion</th><th class="num">Fwd Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>fall_hero_v2.jpg</td><td>Image</td>
+                  <td class="num">11,362</td><td class="num">—</td>
+                  <td class="num">—</td><td class="num">3.8%</td>
+                </tr>
+                <tr>
+                  <td>fall_styling.mp4</td><td>Video</td>
+                  <td class="num">9,120</td><td class="num">3,111</td>
+                  <td class="num">62%</td><td class="num">5.4%</td>
+                </tr>
+                <tr>
+                  <td>catalog_lookbook.pdf</td><td>Document</td>
+                  <td class="num">2,084</td><td class="num">—</td>
+                  <td class="num">—</td><td class="num">1.2%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ======================= Section 4 — Conversion & Revenue ======================= -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num sn-4">04</div>
+            <div>
+              <div class="section-title">Conversion & Revenue</div>
+              <div class="section-subtitle">Attribution-aware revenue outcomes</div>
+            </div>
+            <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+              <span class="small muted">Attribution window:</span>
+              <div class="segmented">
+                <button class="seg-btn">1 day</button>
+                <button class="seg-btn active">7 days</button>
+                <button class="seg-btn">14 days</button>
+                <button class="seg-btn">30 days</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid cols-4" style="margin-bottom: 16px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Attributed Orders</div>
+              <div class="kpi-value">1,718</div>
+              <div class="kpi-sub">7-day window</div>
+              <div class="kpi-trend trend-up">▲ 22.4%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Attributed Revenue</div>
+              <div class="kpi-value">$48,224</div>
+              <div class="kpi-sub">from WhatsApp sends</div>
+              <div class="kpi-trend trend-up">▲ 18.3%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">AOV</div>
+              <div class="kpi-value">$28.07</div>
+              <div class="kpi-sub">Avg order value</div>
+              <div class="kpi-trend trend-down">▼ 2.1%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Revenue / Recipient</div>
+              <div class="kpi-value">$3.87</div>
+              <div class="kpi-sub">RPR across delivered</div>
+              <div class="kpi-trend trend-up">▲ 0.52</div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <div class="col-title">Conversion by segment</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th class="num">Delivered</th>
+                <th class="num">Click Rate</th>
+                <th class="num">Conv Rate</th>
+                <th class="num">AOV</th>
+                <th class="num">Revenue</th>
+                <th class="num">ROWS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>VIP (top 10%)</strong> <span class="kpi-tag tag-success" style="margin: 0 0 0 6px;">Star</span></td>
+                <td class="num">1,208</td><td class="num">48.2%</td>
+                <td class="num">34.1%</td><td class="num">$42.20</td>
+                <td class="num">$17,380</td><td class="num">14.4×</td>
+              </tr>
+              <tr>
+                <td>Engaged (last 30d)</td>
+                <td class="num">4,821</td><td class="num">38.7%</td>
+                <td class="num">22.4%</td><td class="num">$29.15</td>
+                <td class="num">$18,650</td><td class="num">9.8×</td>
+              </tr>
+              <tr>
+                <td>New subscribers</td>
+                <td class="num">3,002</td><td class="num">29.4%</td>
+                <td class="num">11.8%</td><td class="num">$24.80</td>
+                <td class="num">$8,785</td><td class="num">5.9×</td>
+              </tr>
+              <tr>
+                <td>At-risk (90d no open)</td>
+                <td class="num">2,100</td><td class="num">14.2%</td>
+                <td class="num">4.1%</td><td class="num">$19.50</td>
+                <td class="num">$1,680</td><td class="num">1.6×</td>
+              </tr>
+              <tr>
+                <td>Reactivation</td>
+                <td class="num">946</td><td class="num">18.1%</td>
+                <td class="num">6.2%</td><td class="num">$30.20</td>
+                <td class="num">$1,729</td><td class="num">2.4×</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ======================= Section 5 — Channel Health ======================= -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num sn-5">05</div>
+            <div>
+              <div class="section-title">Channel Health</div>
+              <div class="section-subtitle">Sender infrastructure, template quality, policy compliance</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid cols-4" style="margin-bottom: 16px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Phone Number Quality</div>
+              <div class="kpi-value">High</div>
+              <div class="kpi-sub">Meta BSP rating</div>
+              <div class="kpi-tag tag-success">● Green</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Messaging Limit</div>
+              <div class="kpi-value">100K / 24h</div>
+              <div class="kpi-sub">Tier 3 — eligible for 4</div>
+              <div class="kpi-tag tag-success">Upgrade path open</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Block Rate</div>
+              <div class="kpi-value">0.34%</div>
+              <div class="kpi-sub">41 recipient blocks</div>
+              <div class="kpi-tag tag-success">Healthy</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Policy Violations</div>
+              <div class="kpi-value">0</div>
+              <div class="kpi-sub">Last 30 days</div>
+              <div class="kpi-tag tag-success">Clean</div>
+            </div>
+          </div>
+
+          <div class="col-title">Template quality monitor</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Template</th><th>Category</th><th>Quality</th>
+                <th class="num">Sends (7d)</th>
+                <th class="num">Block Rate</th>
+                <th class="num">Approval</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">fall_edit_v2</td><td>Marketing</td>
+                <td><span class="dot dot-green"></span>High</td>
+                <td class="num">12,450</td><td class="num">0.34%</td>
+                <td class="num">Approved</td>
+                <td><span class="link-action">View details →</span></td>
+              </tr>
+              <tr>
+                <td class="mono">flash_deal_v1</td><td>Marketing</td>
+                <td><span class="dot dot-yellow"></span>Medium</td>
+                <td class="num">8,122</td><td class="num">1.8%</td>
+                <td class="num">Approved</td>
+                <td><span class="link-action">Review now →</span></td>
+              </tr>
+              <tr>
+                <td class="mono">shipping_update_v3</td><td>Utility</td>
+                <td><span class="dot dot-green"></span>High</td>
+                <td class="num">22,400</td><td class="num">0.08%</td>
+                <td class="num">Approved</td>
+                <td><span class="link-action">View details →</span></td>
+              </tr>
+              <tr>
+                <td class="mono">cart_abandon_v2</td><td>Marketing</td>
+                <td><span class="dot dot-red"></span>Low</td>
+                <td class="num">1,840</td><td class="num">4.2%</td>
+                <td class="num">At risk</td>
+                <td><span class="link-action" style="color:var(--mc-danger);">Pause template →</span></td>
+              </tr>
+              <tr>
+                <td class="mono">otp_v1</td><td>Authentication</td>
+                <td><span class="dot dot-green"></span>High</td>
+                <td class="num">45,910</td><td class="num">0.01%</td>
+                <td class="num">Approved</td>
+                <td><span class="link-action">View details →</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ======================= Section 6 — Cost Economics ======================= -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num sn-6">06</div>
+            <div>
+              <div class="section-title">Cost Economics</div>
+              <div class="section-subtitle">Spend, efficiency, and industry-first Wasted Spend metric</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid cols-5">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Spend</div>
+              <div class="kpi-value">$5,740</div>
+              <div class="kpi-sub">Meta WhatsApp fees</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Cost per Delivery</div>
+              <div class="kpi-value">$0.0475</div>
+              <div class="kpi-sub">12,077 delivered</div>
+              <div class="kpi-trend trend-down">▼ $0.003 (better)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Cost per Conversion</div>
+              <div class="kpi-value">$3.34</div>
+              <div class="kpi-sub">1,718 converted</div>
+              <div class="kpi-trend trend-down">▼ $0.81 (better)</div>
+            </div>
+            <div class="kpi-card" style="border-color: var(--mc-warning); background: #FFF9EC;">
+              <div class="kpi-label" style="color: var(--mc-warning-text);">Wasted Spend ⚡</div>
+              <div class="kpi-value">$1,142</div>
+              <div class="kpi-sub">Sent to inactive contacts</div>
+              <div class="kpi-tag tag-warning">Industry-first</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">ROWS</div>
+              <div class="kpi-value">8.4×</div>
+              <div class="kpi-sub">Rev per WA spend</div>
+              <div class="kpi-trend trend-up">▲ 1.2×</div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <div class="col-title">Spend by template</div>
+          <div class="reason-list">
+            <div class="reason-row">
+              <div>fall_edit_v2</div>
+              <div class="reason-track"><div class="reason-fill" style="width: 38%; background: var(--mc-chart-blue);">$2,182</div></div>
+              <div class="mono small muted">38.0%</div>
+            </div>
+            <div class="reason-row">
+              <div>flash_deal_v1</div>
+              <div class="reason-track"><div class="reason-fill" style="width: 26%; background: var(--mc-chart-purple);">$1,491</div></div>
+              <div class="mono small muted">26.0%</div>
+            </div>
+            <div class="reason-row">
+              <div>cart_abandon_v2</div>
+              <div class="reason-track"><div class="reason-fill" style="width: 18%; background: var(--mc-danger);">$1,034</div></div>
+              <div class="mono small muted">18.0%</div>
+            </div>
+            <div class="reason-row">
+              <div>shipping_update_v3</div>
+              <div class="reason-track"><div class="reason-fill" style="width: 12%; background: var(--mc-chart-teal);">$688</div></div>
+              <div class="mono small muted">12.0%</div>
+            </div>
+            <div class="reason-row">
+              <div>otp_v1</div>
+              <div class="reason-track"><div class="reason-fill" style="width: 6%; background: #999;">$345</div></div>
+              <div class="mono small muted">6.0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================= Section 7 — Advanced Intelligence ======================= -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-num sn-7">07</div>
+            <div>
+              <div class="section-title">Advanced Intelligence</div>
+              <div class="section-subtitle">12 analytic signals watching continuously — 5 fired this period</div>
+            </div>
+          </div>
+
+          <div class="tabs" id="intel-tabs">
+            <button class="tab active" data-tab="intel-anomalies">Anomalies <span class="kpi-tag tag-danger mono" style="margin:0 0 0 4px; padding:0 6px;">3</span></button>
+            <button class="tab" data-tab="intel-template">Template Health <span class="kpi-tag tag-warning mono" style="margin:0 0 0 4px; padding:0 6px;">2</span></button>
+            <button class="tab" data-tab="intel-churn">Churn Risk <span class="kpi-tag mono" style="margin:0 0 0 4px; padding:0 6px;">—</span></button>
+            <button class="tab" data-tab="intel-sendtime">Send Time <span class="kpi-tag mono" style="margin:0 0 0 4px; padding:0 6px;">—</span></button>
+            <button class="tab" data-tab="intel-fatigue">Fatigue <span class="kpi-tag mono" style="margin:0 0 0 4px; padding:0 6px;">—</span></button>
+          </div>
+
+          <!-- Tab: Anomalies -->
+          <div class="tab-panel active" id="intel-anomalies">
+            <div class="alert-card danger">
+              <div class="alert-icon danger">▲</div>
+              <div class="alert-body">
+                <div class="alert-title">Block rate spiked on flash_deal_v1 — 2.4× baseline</div>
+                <div class="alert-text">Block rate of 4.2% is well above the 1.75% 90-day baseline. Detected 3 hours ago.</div>
+                <div class="alert-meta">
+                  <span>● Baseline: 1.75%</span><span>● Current: 4.2%</span><span>● Confidence: 94%</span>
+                </div>
+              </div>
+              <div class="alert-actions">
+                <button class="btn btn-secondary small">View chart</button>
+                <button class="btn btn-primary small">Pause template</button>
+              </div>
+            </div>
+            <div class="alert-card danger">
+              <div class="alert-icon danger">↓</div>
+              <div class="alert-body">
+                <div class="alert-title">Read rate dropped 8.2pp for Indonesia segment</div>
+                <div class="alert-text">Possible cause: messages sent at 2am local time. Recommend shifting send window to 9am local.</div>
+                <div class="alert-meta">
+                  <span>● Expected: 78%</span><span>● Observed: 69.8%</span><span>● Sample: 2,108</span>
+                </div>
+              </div>
+              <div class="alert-actions">
+                <button class="btn btn-secondary small">View chart</button>
+                <button class="btn btn-primary small">Apply fix</button>
+              </div>
+            </div>
+            <div class="alert-card warning">
+              <div class="alert-icon warning">⚡</div>
+              <div class="alert-body">
+                <div class="alert-title">Conversion velocity outpacing previous 4 campaigns</div>
+                <div class="alert-text">1,718 conversions at 72hr mark vs. 1,212 avg. On pace for 22% campaign lift.</div>
+                <div class="alert-meta">
+                  <span>● Historical: 1,212</span><span>● Current: 1,718</span><span>● Trend: ▲</span>
+                </div>
+              </div>
+              <div class="alert-actions">
+                <button class="btn btn-secondary small">Draft exec update</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Template Health -->
+          <div class="tab-panel" id="intel-template">
+            <div class="alert-card warning">
+              <div class="alert-icon warning">⚠</div>
+              <div class="alert-body">
+                <div class="alert-title">cart_abandon_v2 quality rating trending toward Low</div>
+                <div class="alert-text">3 consecutive sends with block rate > 3%. Meta will pause template if next send exceeds 4%.</div>
+                <div class="alert-meta">
+                  <span>● Quality: Low (was Medium 5 days ago)</span><span>● Send limit: At risk</span>
+                </div>
+              </div>
+              <div class="alert-actions">
+                <button class="btn btn-secondary small">View history</button>
+                <button class="btn btn-primary small">Draft replacement</button>
+              </div>
+            </div>
+            <div class="alert-card info">
+              <div class="alert-icon info">ⓘ</div>
+              <div class="alert-body">
+                <div class="alert-title">fall_edit_v2 outperforming baseline by 14pp read rate</div>
+                <div class="alert-text">Consider rolling this hero pattern to other marketing templates.</div>
+                <div class="alert-meta">
+                  <span>● Baseline: 67%</span><span>● Current: 81%</span>
+                </div>
+              </div>
+              <div class="alert-actions">
+                <button class="btn btn-secondary small">Compare templates</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Churn Risk -->
+          <div class="tab-panel" id="intel-churn">
+            <div class="alert-card info">
+              <div class="alert-icon info">🧊</div>
+              <div class="alert-body">
+                <div class="alert-title">1,842 contacts at churn risk</div>
+                <div class="alert-text">Predicted to unsubscribe in next 30 days based on engagement decay. ROWS impact: -$3,840/mo.</div>
+                <div class="alert-meta">
+                  <span>● Risk tier High: 612</span><span>● Risk tier Medium: 1,230</span>
+                </div>
+              </div>
+              <div class="alert-actions">
+                <button class="btn btn-secondary small">Export list</button>
+                <button class="btn btn-primary small">Create save-flow</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Send Time -->
+          <div class="tab-panel" id="intel-sendtime">
+            <div class="alert-card info">
+              <div class="alert-icon info">⏰</div>
+              <div class="alert-body">
+                <div class="alert-title">Optimal send time for "Engaged" segment shifted to Thu 9:15am local</div>
+                <div class="alert-text">Previously Tue 10am. Based on 8 weeks of open-velocity data, this shift delivers +4.2pp read rate.</div>
+                <div class="alert-meta">
+                  <span>● Old: Tue 10am</span><span>● New: Thu 9:15am</span><span>● Expected lift: +4.2pp</span>
+                </div>
+              </div>
+              <div class="alert-actions">
+                <button class="btn btn-primary small">Apply to next campaign</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Fatigue -->
+          <div class="tab-panel" id="intel-fatigue">
+            <div class="alert-card warning">
+              <div class="alert-icon warning">🌙</div>
+              <div class="alert-body">
+                <div class="alert-title">384 contacts approaching fatigue threshold (6+ messages this week)</div>
+                <div class="alert-text">Unsubscribe rate for this cohort is 3.1× baseline. Recommend pausing non-urgent marketing sends.</div>
+                <div class="alert-meta">
+                  <span>● Cohort size: 384</span><span>● Unsub rate: 1.9%</span>
+                </div>
+              </div>
+              <div class="alert-actions">
+                <button class="btn btn-secondary small">View contacts</button>
+                <button class="btn btn-primary small">Move to low-freq segment</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height: 60px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode switcher (between 3 prototypes) -->
+  <div class="mode-switch">
+    <button class="mode-btn active">① Classic</button>
+    <a href="../prototype-2-hybrid/" style="text-decoration: none;"><button class="mode-btn">② Hybrid Sparkle</button></a>
+    <a href="../prototype-3-agent/" style="text-decoration: none;"><button class="mode-btn">③ Full Agent</button></a>
+  </div>
+
+  <script>
+    // Tab switching (handles multiple tab groups)
+    document.querySelectorAll('.tabs').forEach(group => {
+      group.addEventListener('click', (e) => {
+        if (!e.target.matches('.tab')) return;
+        const targetId = e.target.dataset.tab;
+        // Find the parent section of this tab group
+        const section = group.closest('.section');
+        // Deactivate all in this group
+        group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        // Activate clicked
+        e.target.classList.add('active');
+        section.querySelector('#' + targetId).classList.add('active');
+      });
+    });
+
+    // Filter pill "clicks" (visual only — stub)
+    document.querySelectorAll('.filter-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        p.style.borderColor = 'var(--mc-teal)';
+        setTimeout(() => p.style.borderColor = '', 400);
+      });
+    });
+  </script>
+</body>
+</html>
