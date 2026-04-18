@@ -35,7 +35,6 @@
       --mc-chart-pink: #EC4899;
       --mc-chart-teal: #00B2A9;
 
-      /* Sparkle (AI) accents */
       --sparkle: #8B5CF6;
       --sparkle-glow: #D4B3FF;
       --sparkle-soft: rgba(212,179,255,0.14);
@@ -47,17 +46,15 @@
       --mc-radius-lg: 12px;
       --mc-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.03);
       --mc-shadow-lg: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
-      --mc-shadow-xl: 0 20px 48px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+      --mc-shadow-xl: 0 20px 48px rgba(0,0,0,0.12);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       font-family: var(--mc-font);
       background: var(--mc-bg);
       color: var(--mc-text);
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 14px; line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -70,13 +67,11 @@
 
     /* ---------- Sidebar ---------- */
     .sidebar {
-      width: 240px;
-      background: #fff;
+      width: 240px; background: #fff;
       border-right: 1px solid var(--mc-border);
       padding: 16px 12px;
       position: sticky; top: 4px; height: calc(100vh - 4px);
-      overflow-y: auto;
-      flex-shrink: 0;
+      overflow-y: auto; flex-shrink: 0;
     }
     .logo-row {
       display: flex; align-items: center; gap: 8px;
@@ -101,15 +96,12 @@
       cursor: pointer; margin-bottom: 16px;
     }
     .create-btn svg { width: 16px; height: 16px; }
-
     .nav { list-style: none; }
     .nav-item {
       display: flex; align-items: center; gap: 12px;
-      padding: 8px 12px; margin: 1px 0;
-      border-radius: 6px;
+      padding: 8px 12px; margin: 1px 0; border-radius: 6px;
       color: var(--mc-text); cursor: pointer;
-      font-size: 14px; font-weight: 500;
-      text-decoration: none;
+      font-size: 14px; font-weight: 500; text-decoration: none;
     }
     .nav-item:hover { background: var(--mc-hover); }
     .nav-item.active { background: var(--mc-text); color: #fff; }
@@ -118,11 +110,10 @@
     .nav-sub .nav-item { padding: 6px 12px; font-size: 13px; font-weight: 400; color: var(--mc-text-secondary); }
     .nav-sub .nav-item.active { background: transparent; color: var(--mc-teal); font-weight: 600; }
 
-    /* ---------- Top bar ---------- */
+    /* ---------- Topbar ---------- */
     .topbar {
       display: flex; align-items: center; gap: 16px;
-      padding: 12px 24px;
-      background: #fff;
+      padding: 12px 24px; background: #fff;
       border-bottom: 1px solid var(--mc-border);
       position: sticky; top: 4px; z-index: 50;
     }
@@ -143,22 +134,19 @@
       border: 1px solid var(--mc-border-strong);
       border-radius: var(--mc-radius);
       font-family: var(--mc-font); font-size: 13px; font-weight: 500;
-      cursor: pointer;
-      position: relative;
+      cursor: pointer; position: relative;
     }
     .expert-badge {
       position: absolute; top: -4px; right: -4px;
       width: 18px; height: 18px;
       background: var(--mc-danger); color: #fff;
-      border-radius: 50%;
-      font-size: 11px; font-weight: 600;
+      border-radius: 50%; font-size: 11px; font-weight: 600;
       display: flex; align-items: center; justify-content: center;
     }
 
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-    .content { padding: 24px 32px; max-width: 1400px; width: 100%; }
+    .content { padding: 24px 32px; max-width: 1500px; width: 100%; }
 
-    /* ---------- Page header ---------- */
     .breadcrumb {
       font-size: 13px; color: var(--mc-teal);
       margin-bottom: 4px; cursor: pointer;
@@ -195,56 +183,72 @@
     .btn-primary { background: var(--mc-teal); color: #fff; }
     .btn-primary:hover { background: var(--mc-teal-hover); }
 
-    /* ---------- Filter bar ---------- */
+    /* ---------- Filter bar — Mailchimp dashboard style ---------- */
     .filter-bar {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 14px; align-items: end;
+      padding: 14px 18px;
       background: #fff;
       border: 1px solid var(--mc-border);
       border-radius: var(--mc-radius);
       margin-bottom: 20px;
-      position: sticky; top: 70px; z-index: 40;
+      position: sticky; top: 68px; z-index: 40;
       box-shadow: var(--mc-shadow);
     }
-    .filter-label {
-      font-size: 11px; color: var(--mc-text-tertiary);
-      text-transform: uppercase; letter-spacing: 0.4px;
-      align-self: center; margin-right: 4px;
+    .filter-field { display: flex; flex-direction: column; gap: 4px; }
+    .filter-field-label {
+      font-size: 11px; color: var(--mc-text-secondary);
+      font-weight: 500;
     }
-    .filter-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px;
-      background: var(--mc-bg); color: var(--mc-text);
-      border: 1px solid var(--mc-border);
+    .filter-select {
+      display: inline-flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px;
+      background: #fff; color: var(--mc-text);
+      border: 1px solid var(--mc-border-strong);
       border-radius: var(--mc-radius);
-      font-size: 13px; font-weight: 500;
-      cursor: pointer;
+      font-size: 13px; font-weight: 500; cursor: pointer;
     }
-    .filter-pill svg { width: 12px; height: 12px; color: var(--mc-text-tertiary); }
+    .filter-select svg { width: 12px; height: 12px; color: var(--mc-text-tertiary); }
+    .bot-filter {
+      display: inline-flex; align-items: center; gap: 6px;
+      align-self: center;
+      font-size: 12px; color: var(--mc-text-secondary);
+    }
+    .bot-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mc-chart-blue); }
 
-    /* ---------- Section wrapper ---------- */
+    /* ---------- Section card ---------- */
     .section {
       background: #fff;
       border: 1px solid var(--mc-border);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: var(--mc-radius-lg);
+      padding: 20px 22px;
       margin-bottom: 20px;
       box-shadow: var(--mc-shadow);
     }
-    .section.sparkle-section {
-      background: linear-gradient(180deg, #FAFAFF 0%, #FFFFFF 60%);
-      border-color: var(--sparkle-border);
-    }
-    .section-head {
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 16px;
+    .section-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
     }
     .section-title {
-      font-size: 17px; font-weight: 600; letter-spacing: -0.2px;
+      font-size: 16px; font-weight: 600; letter-spacing: -0.1px;
     }
-    .section-sub {
-      font-size: 12px; color: var(--mc-text-secondary); margin-top: 2px;
+    .section-sub { font-size: 12px; color: var(--mc-text-secondary); margin-top: 2px; }
+    .section-right { display: flex; gap: 8px; align-items: center; }
+
+    .segmented {
+      display: inline-flex; background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius); padding: 2px;
     }
+    .seg-btn {
+      padding: 6px 12px;
+      background: transparent; border: none;
+      font-family: var(--mc-font); font-size: 12px; font-weight: 500;
+      color: var(--mc-text-secondary); cursor: pointer;
+      border-radius: 6px;
+    }
+    .seg-btn.active { background: #fff; color: var(--mc-text); box-shadow: var(--mc-shadow); }
 
     /* ---------- Funnel ---------- */
     .funnel-row { display: flex; align-items: flex-end; height: 170px; }
@@ -252,115 +256,139 @@
       flex: 1; display: flex; flex-direction: column; align-items: center;
       position: relative;
     }
-    .stage-bar { width: 100%; max-width: 180px; border-radius: 8px 8px 2px 2px; }
+    .stage-bar { width: 100%; max-width: 160px; border-radius: 8px 8px 2px 2px; }
     .stage-label {
       font-size: 11px; color: var(--mc-text-secondary);
       text-transform: uppercase; letter-spacing: 0.4px;
       margin-top: 8px; font-weight: 500;
     }
-    .stage-value {
-      font-family: var(--mc-mono); font-size: 18px; font-weight: 700;
-      margin-top: 4px;
-    }
-    .stage-sub {
-      font-size: 11px; color: var(--mc-text-tertiary);
-      font-family: var(--mc-mono); margin-top: 2px;
-    }
+    .stage-value { font-family: var(--mc-mono); font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .stage-sub { font-size: 11px; color: var(--mc-text-tertiary); font-family: var(--mc-mono); margin-top: 2px; }
 
-    /* ---------- KPI Card with Sparkle chip ---------- */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
-    }
+    /* ---------- KPI grid with sparkle ---------- */
+    .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .kpi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .kpi-card {
       padding: 14px 16px;
-      background: #fff;
+      background: var(--mc-bg);
       border: 1px solid var(--mc-border);
       border-radius: var(--mc-radius);
       display: flex; flex-direction: column;
-      min-width: 0;
+      position: relative;
     }
     .kpi-label {
       font-size: 11px; color: var(--mc-text-secondary);
       text-transform: uppercase; letter-spacing: 0.3px;
-      margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+    }
+    .kpi-label .info {
+      width: 13px; height: 13px; border: 1px solid var(--mc-border-strong);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 9px; color: var(--mc-text-tertiary);
     }
     .kpi-value {
-      font-family: var(--mc-mono); font-size: 24px; font-weight: 700;
-      line-height: 1.1; margin-bottom: 4px;
-      letter-spacing: -0.5px;
+      font-family: var(--mc-mono); font-size: 26px; font-weight: 700;
+      line-height: 1.1; margin-bottom: 4px; letter-spacing: -0.5px;
     }
-    .kpi-sub { font-size: 12px; color: var(--mc-text-secondary); margin-bottom: 8px; }
-    .kpi-trend {
-      display: inline-flex; align-items: center; gap: 3px;
-      font-size: 12px; font-weight: 600; margin-bottom: 8px;
-    }
+    .kpi-sub { font-size: 12px; color: var(--mc-text-secondary); margin-bottom: 6px; }
+    .kpi-trend { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; }
     .trend-up { color: var(--mc-success); }
     .trend-down { color: var(--mc-danger); }
-    .kpi-sparkle-chip {
-      margin-top: auto;
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 10px;
-      background: transparent;
-      border: 1px dashed var(--sparkle-border);
-      color: var(--sparkle);
-      border-radius: 999px;
-      font-family: var(--mc-font); font-size: 11px; font-weight: 600;
+    .kpi-tag {
+      display: inline-block; padding: 2px 8px; margin-top: 6px;
+      background: var(--mc-bg); color: var(--mc-text-secondary);
+      border-radius: 10px; font-size: 11px; font-weight: 500; align-self: flex-start;
+    }
+    .tag-success { background: var(--mc-success-soft); color: var(--mc-success-text); }
+    .tag-danger  { background: var(--mc-danger-soft);  color: var(--mc-danger-text); }
+    .tag-warning { background: var(--mc-warning-soft); color: var(--mc-warning-text); }
+    .tag-wa      { background: rgba(37,211,102,0.12);  color: #13823C; }
+
+    /* Sparkle icon button on KPI — compact, top-right */
+    .kpi-ask {
+      position: absolute; top: 10px; right: 10px;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: transparent; border: 1px dashed var(--sparkle-border);
+      color: var(--sparkle); font-size: 12px;
+      display: flex; align-items: center; justify-content: center;
       cursor: pointer;
-      align-self: flex-start;
       transition: all 0.15s;
     }
-    .kpi-sparkle-chip:hover {
-      background: var(--sparkle-soft);
-      border-style: solid;
+    .kpi-ask:hover {
+      background: var(--sparkle-soft); border-style: solid;
       box-shadow: 0 0 0 4px var(--sparkle-soft);
-    }
-    .kpi-sparkle-chip .spk {
-      font-size: 11px; color: var(--sparkle);
+      transform: scale(1.1);
     }
 
-    /* ---------- Cross-cutting chip cluster (near funnel) ---------- */
-    .cross-chips {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
-      padding-top: 16px; border-top: 1px dashed var(--sparkle-border);
+    /* ---------- Mailchimp bar chart (campaign by campaign) ---------- */
+    .bar-chart {
+      display: flex; align-items: flex-end; gap: 12px;
+      height: 220px;
+      padding: 0 12px;
+      position: relative;
     }
-    .cross-chips-label {
-      font-size: 11px; color: var(--mc-text-secondary);
-      margin-right: 8px; align-self: center;
-      text-transform: uppercase; letter-spacing: 0.4px;
+    .bar-chart::before {
+      content: ''; position: absolute; inset: 0 0 28px 0;
+      background-image:
+        linear-gradient(to top, transparent 19%, var(--mc-border) 19%, var(--mc-border) 20%, transparent 20%),
+        linear-gradient(to top, transparent 39%, var(--mc-border) 39%, var(--mc-border) 40%, transparent 40%),
+        linear-gradient(to top, transparent 59%, var(--mc-border) 59%, var(--mc-border) 60%, transparent 60%),
+        linear-gradient(to top, transparent 79%, var(--mc-border) 79%, var(--mc-border) 80%, transparent 80%);
+      pointer-events: none;
     }
-    .sparkle-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px;
-      background: var(--sparkle-soft); color: var(--sparkle);
-      border: 1px solid var(--sparkle-border);
-      border-radius: 999px;
-      font-family: var(--mc-font); font-size: 12px; font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
+    .bar-chart-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      gap: 6px; position: relative; z-index: 1;
     }
-    .sparkle-chip:hover {
-      background: rgba(212,179,255,0.24);
-      box-shadow: 0 0 0 4px var(--sparkle-soft);
+    .bar-chart-bar {
+      width: 100%; max-width: 48px;
+      border-radius: 3px 3px 0 0;
+      position: relative;
     }
-    .sparkle-chip.alert-variant {
-      background: var(--mc-warning-soft); color: var(--mc-warning-text);
-      border-color: rgba(245,124,0,0.3);
+    .bar-chart-bar.highlighted::after {
+      content: '$' attr(data-value);
+      position: absolute; top: -22px; left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--mc-mono); font-size: 11px; font-weight: 700;
+      color: var(--mc-text);
+    }
+    .bar-chart-label {
+      font-size: 10px; color: var(--mc-text-secondary);
+      text-align: center; max-width: 72px;
+      line-height: 1.2;
+      white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+    }
+    .bar-chart-yaxis {
+      position: absolute; left: -40px; top: 0; bottom: 28px;
+      display: flex; flex-direction: column-reverse; justify-content: space-between;
+      font-family: var(--mc-mono); font-size: 10px; color: var(--mc-text-tertiary);
+    }
+    .chart-legend {
+      display: flex; gap: 16px; margin-top: 12px;
+      font-size: 12px; color: var(--mc-text-secondary);
+      align-items: center;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-sq { width: 10px; height: 10px; border-radius: 2px; }
+    .legend-baseline { height: 2px; width: 16px; background: var(--mc-danger); border-radius: 1px; position: relative; }
+    .legend-baseline::before, .legend-baseline::after { content: ''; display: inline-block; }
+
+    /* dashed baseline line */
+    .bar-chart-baseline {
+      position: absolute; left: 0; right: 0; top: 30%;
+      border-top: 1px dashed var(--mc-danger);
+      pointer-events: none; z-index: 2;
     }
 
     /* ---------- Smart Insights row ---------- */
-    .insight-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    }
+    .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .insight-card {
-      padding: 16px;
-      background: #fff;
+      padding: 16px; background: #fff;
       border: 1px solid var(--mc-border);
       border-left: 3px solid var(--sparkle);
       border-radius: var(--mc-radius);
-      cursor: pointer;
-      transition: all 0.15s;
+      cursor: pointer; transition: all 0.15s;
       position: relative;
     }
     .insight-card:hover {
@@ -371,72 +399,127 @@
     .insight-card.critical { border-left-color: var(--mc-danger); }
     .insight-card.warning  { border-left-color: var(--mc-warning); }
     .insight-card.success  { border-left-color: var(--mc-success); }
-    .insight-rank {
-      font-family: var(--mc-mono); font-size: 11px;
-      color: var(--mc-text-tertiary); font-weight: 700;
+    .insight-badge {
+      display: inline-block;
+      font-size: 10px; padding: 2px 8px;
+      background: var(--sparkle-soft); color: var(--sparkle);
+      border-radius: 999px; font-weight: 700; letter-spacing: 0.3px;
+      margin-bottom: 10px;
     }
-    .insight-title {
-      font-size: 14px; font-weight: 600; margin: 4px 0 4px;
+    .insight-badge.critical { background: var(--mc-danger-soft); color: var(--mc-danger-text); }
+    .insight-badge.warning  { background: var(--mc-warning-soft); color: var(--mc-warning-text); }
+    .insight-badge.success  { background: var(--mc-success-soft); color: var(--mc-success-text); }
+    .insight-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .insight-text { font-size: 12px; color: var(--mc-text-secondary); margin-bottom: 10px; line-height: 1.5; }
+
+    /* mini bars inside insight card */
+    .mini-bars {
+      display: flex; align-items: flex-end; gap: 3px;
+      height: 36px; margin-bottom: 10px;
     }
-    .insight-text {
-      font-size: 12px; color: var(--mc-text-secondary); margin-bottom: 10px;
-      line-height: 1.45;
+    .mini-bar {
+      flex: 1; border-radius: 2px; min-width: 4px;
     }
     .insight-cta {
       font-size: 12px; font-weight: 600; color: var(--sparkle);
       display: inline-flex; align-items: center; gap: 4px;
+      padding-top: 8px; border-top: 1px dashed var(--mc-border);
+      display: flex; justify-content: space-between;
     }
-    .insight-badge {
-      position: absolute; top: 14px; right: 14px;
-      font-size: 10px; padding: 2px 8px;
-      background: var(--sparkle-soft); color: var(--sparkle);
-      border-radius: 999px; font-weight: 700; letter-spacing: 0.3px;
-    }
+    .insight-meta { font-size: 11px; color: var(--mc-text-tertiary); }
 
-    /* ---------- Explore cards ---------- */
-    .explore-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px;
-    }
-    .explore-head h2 {
-      font-size: 18px; font-weight: 600; letter-spacing: -0.2px;
-    }
-    .explore-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    }
-    .explore-card {
-      padding: 16px;
+    /* ---------- Funnel cards row (Email/SMS/WhatsApp) ---------- */
+    .funnel-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .funnel-card {
+      padding: 14px 16px;
       background: #fff;
       border: 1px solid var(--mc-border);
-      border-radius: 10px;
+      border-radius: var(--mc-radius);
+      position: relative;
     }
-    .explore-title {
+    .funnel-card-head {
       display: flex; align-items: center; gap: 8px;
-      margin-bottom: 4px;
-      font-size: 14px; font-weight: 600;
+      margin-bottom: 12px;
     }
-    .explore-icon {
-      width: 28px; height: 28px; border-radius: 7px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px;
+    .funnel-card-title { font-size: 13px; font-weight: 600; }
+    .funnel-card-rate-count {
+      display: inline-flex; background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: 6px; padding: 2px;
+      margin-left: auto;
     }
-    .ic-1 { background: #E3F0FB; color: var(--mc-chart-blue); }
-    .ic-2 { background: #F0E9FD; color: #7C3AED; }
-    .ic-3 { background: #FDE7F3; color: var(--mc-chart-pink); }
-    .ic-4 { background: #FFE7C2; color: var(--mc-warning-text); }
-    .ic-5 { background: #FADCD4; color: var(--mc-danger-text); }
-    .ic-6 { background: #E6F6F3; color: var(--mc-chart-teal); }
-    .explore-sub {
-      font-size: 12px; color: var(--mc-text-secondary); margin-bottom: 12px;
+    .rc-btn {
+      padding: 2px 8px; background: transparent; border: none;
+      font-size: 10px; color: var(--mc-text-secondary); font-weight: 500;
+      cursor: pointer; border-radius: 4px; font-family: var(--mc-font);
     }
-    .explore-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rc-btn.active { background: #fff; color: var(--mc-text); }
+    .mini-funnel { display: flex; gap: 6px; align-items: flex-end; height: 90px; }
+    .mf-stage { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .mf-bar { width: 100%; border-radius: 3px 3px 0 0; position: relative; }
+    .mf-bar-ghost {
+      position: absolute; inset: 0; background: var(--mc-bg);
+      border-radius: 3px 3px 0 0;
+    }
+    .mf-value { font-family: var(--mc-mono); font-size: 10px; font-weight: 700; }
+    .mf-label { font-size: 9px; color: var(--mc-text-secondary); text-align: center; }
+
+    /* ---------- Delivery performance ---------- */
+    .dp-kpis {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dp-kpi {
+      padding: 12px 14px;
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius);
+      position: relative;
+    }
+    .dp-kpi-label { font-size: 11px; color: var(--mc-text-secondary); }
+    .dp-kpi-value { font-family: var(--mc-mono); font-size: 22px; font-weight: 700; margin: 2px 0 6px; letter-spacing: -0.5px; }
+    .dp-kpi-status {
+      display: inline-block; padding: 2px 8px;
+      font-size: 10px; font-weight: 600; border-radius: 999px;
+    }
+    .status-healthy { background: var(--mc-success-soft); color: var(--mc-success-text); }
+    .status-attention { background: var(--mc-danger-soft); color: var(--mc-danger-text); }
+
+    /* ---------- Template quality monitor ---------- */
+    .template-table {
+      width: 100%; border-collapse: collapse; font-size: 13px;
+    }
+    .template-table th {
+      text-align: left; padding: 10px 12px;
+      background: var(--mc-bg); color: var(--mc-text-secondary);
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--mc-border);
+    }
+    .template-table td { padding: 12px; border-bottom: 1px solid var(--mc-border); vertical-align: middle; }
+    .template-table tr:last-child td { border-bottom: none; }
+    .template-table tr:hover td { background: var(--mc-bg); }
+    .template-table .num { font-family: var(--mc-mono); text-align: right; font-weight: 600; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .dot-green { background: var(--mc-success); }
+    .dot-yellow { background: var(--mc-warning); }
+    .dot-red { background: var(--mc-danger); }
+    .link-action { color: var(--mc-teal); font-weight: 500; cursor: pointer; font-size: 12px; }
+    .link-action:hover { text-decoration: underline; }
+    .row-sparkle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--sparkle-soft); color: var(--sparkle);
+      border: none; cursor: pointer; font-size: 12px;
+      transition: all 0.15s;
+    }
+    .row-sparkle:hover { background: var(--sparkle); color: #fff; }
 
     /* ---------- Side Rail ---------- */
     .rail-backdrop {
       position: fixed; inset: 0;
-      background: rgba(36,28,21,0.32);
+      background: rgba(36,28,21,0.35);
       backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       opacity: 0; pointer-events: none;
       transition: opacity 0.25s;
       z-index: 400;
@@ -444,14 +527,13 @@
     .rail-backdrop.open { opacity: 1; pointer-events: auto; }
     .rail {
       position: fixed; top: 0; right: 0; bottom: 0;
-      width: 520px; max-width: 100vw;
+      width: 540px; max-width: 100vw;
       background: #fff;
-      box-shadow: -20px 0 48px rgba(0,0,0,0.18);
+      box-shadow: -24px 0 64px rgba(0,0,0,0.18);
       z-index: 500;
       transform: translateX(100%);
-      transition: transform 0.25s ease-out;
+      transition: transform 0.28s ease-out;
       display: flex; flex-direction: column;
-      overflow: hidden;
     }
     .rail.open { transform: translateX(0); }
     .rail-head {
@@ -461,29 +543,22 @@
       background: linear-gradient(180deg, #FAFAFF 0%, #FFFFFF 100%);
     }
     .rail-sparkle {
-      width: 32px; height: 32px;
+      width: 34px; height: 34px;
       background: var(--sparkle-soft);
       border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
-      color: var(--sparkle); font-size: 14px;
+      color: var(--sparkle); font-size: 16px; font-weight: 700;
       flex-shrink: 0;
     }
-    .rail-title {
-      flex: 1;
-      font-size: 15px; font-weight: 600;
-    }
+    .rail-title { flex: 1; font-size: 15px; font-weight: 600; }
     .rail-meta { font-size: 11px; color: var(--mc-text-secondary); margin-top: 2px; }
     .rail-close {
-      width: 32px; height: 32px;
-      border-radius: 8px;
+      width: 32px; height: 32px; border-radius: 8px;
       background: transparent; border: 1px solid var(--mc-border);
-      cursor: pointer; font-size: 16px;
-      color: var(--mc-text-secondary);
+      cursor: pointer; font-size: 16px; color: var(--mc-text-secondary);
     }
     .rail-close:hover { background: var(--mc-hover); }
     .rail-body { flex: 1; overflow-y: auto; padding: 20px; }
-
-    /* Rail narrative */
     .rail-narrative {
       padding: 14px 16px;
       background: var(--sparkle-soft);
@@ -491,8 +566,6 @@
       border-radius: var(--mc-radius);
       margin-bottom: 16px;
       font-size: 13px; line-height: 1.6;
-      color: var(--mc-text);
-      position: relative;
     }
     .rail-narrative .ai-tag {
       display: inline-block; margin-right: 6px;
@@ -501,26 +574,21 @@
       padding: 2px 7px; border-radius: 999px;
       letter-spacing: 0.4px; vertical-align: middle;
     }
-
-    /* Rail viz — bar chart */
     .rail-viz {
-      padding: 14px;
-      background: var(--mc-bg);
+      padding: 14px; background: var(--mc-bg);
       border: 1px solid var(--mc-border);
       border-radius: var(--mc-radius);
       margin-bottom: 16px;
     }
     .rail-viz-title {
-      font-size: 12px; font-weight: 600;
-      color: var(--mc-text-secondary);
+      font-size: 11px; color: var(--mc-text-secondary);
       text-transform: uppercase; letter-spacing: 0.4px;
-      margin-bottom: 10px;
+      margin-bottom: 10px; font-weight: 600;
     }
     .rviz-bars { display: flex; flex-direction: column; gap: 6px; }
     .rviz-bar-row {
-      display: grid; grid-template-columns: 160px 1fr 70px;
-      align-items: center; gap: 10px;
-      font-size: 12px;
+      display: grid; grid-template-columns: 160px 1fr 80px;
+      align-items: center; gap: 10px; font-size: 12px;
     }
     .rviz-track { height: 18px; background: #fff; border-radius: 4px; overflow: hidden; border: 1px solid var(--mc-border); }
     .rviz-fill {
@@ -529,23 +597,14 @@
       color: #fff; font-family: var(--mc-mono); font-weight: 600; font-size: 11px;
     }
     .rviz-value { font-family: var(--mc-mono); font-weight: 600; text-align: right; }
-
-    /* Rail metric grid viz */
-    .rviz-metric-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-    }
+    .rviz-metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .rviz-metric {
       background: #fff; border: 1px solid var(--mc-border);
       border-radius: 6px; padding: 10px 12px;
     }
-    .rviz-metric-label {
-      font-size: 10px; color: var(--mc-text-secondary);
-      text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px;
-    }
+    .rviz-metric-label { font-size: 10px; color: var(--mc-text-secondary); text-transform: uppercase; letter-spacing: 0.3px; }
     .rviz-metric-value { font-family: var(--mc-mono); font-size: 18px; font-weight: 700; }
     .rviz-metric-sub { font-size: 11px; color: var(--mc-text-secondary); }
-
-    /* Rail follow-ups */
     .rail-followups-label {
       font-size: 11px; color: var(--mc-text-secondary);
       text-transform: uppercase; letter-spacing: 0.4px;
@@ -555,39 +614,25 @@
     .followup-chip {
       padding: 10px 12px;
       background: #fff; border: 1px solid var(--mc-border);
-      border-radius: 8px;
-      cursor: pointer; text-align: left;
-      font-size: 13px; color: var(--mc-text); font-weight: 500;
+      border-radius: 8px; cursor: pointer; text-align: left;
+      font-size: 13px; font-weight: 500; color: var(--mc-text);
       display: flex; align-items: center; gap: 8px;
       transition: all 0.15s;
     }
-    .followup-chip:hover {
-      border-color: var(--sparkle);
-      background: var(--sparkle-soft);
-    }
+    .followup-chip:hover { border-color: var(--sparkle); background: var(--sparkle-soft); }
     .followup-chip::before { content: '✦'; color: var(--sparkle); font-size: 11px; }
-
-    /* Rail actions */
-    .rail-actions {
-      display: flex; gap: 8px; margin-bottom: 16px;
-    }
+    .rail-actions { display: flex; gap: 8px; margin-bottom: 16px; }
     .rail-action {
       flex: 1; padding: 10px 12px;
       background: #fff; color: var(--mc-text);
       border: 1px solid var(--mc-border-strong);
       border-radius: 8px;
-      font-size: 12px; font-weight: 600;
-      cursor: pointer;
+      font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .rail-action.primary {
-      background: var(--mc-teal); color: #fff; border-color: var(--mc-teal);
-    }
-
-    /* Rail ask input */
+    .rail-action.primary { background: var(--mc-teal); color: #fff; border-color: var(--mc-teal); }
     .rail-ask {
-      padding: 16px 20px;
+      padding: 14px 20px;
       border-top: 1px solid var(--mc-border);
-      background: #fff;
     }
     .ask-field {
       display: flex; align-items: center; gap: 8px;
@@ -599,7 +644,7 @@
     .ask-field:focus-within { border-color: var(--sparkle); background: #fff; }
     .ask-field input {
       flex: 1; background: transparent; border: none; outline: none;
-      font-family: var(--mc-font); font-size: 13px; color: var(--mc-text);
+      font-family: var(--mc-font); font-size: 13px;
     }
     .ask-send {
       width: 32px; height: 32px; border-radius: 50%;
@@ -620,8 +665,7 @@
     .mode-btn {
       padding: 8px 14px; border-radius: 999px;
       font-size: 12px; font-weight: 600; cursor: pointer;
-      border: none; background: transparent;
-      color: var(--mc-text-secondary);
+      border: none; background: transparent; color: var(--mc-text-secondary);
     }
     .mode-btn.active { background: var(--mc-text); color: #fff; }
 
@@ -630,8 +674,8 @@
     .mono { font-family: var(--mc-mono); }
 
     @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .explore-grid, .insight-grid { grid-template-columns: 1fr; }
+      .kpi-grid, .insight-grid, .funnel-cards, .dp-kpis { grid-template-columns: 1fr; }
+      .filter-bar { grid-template-columns: 1fr; }
       .rail { width: 100vw; }
     }
   </style>
@@ -640,7 +684,7 @@
   <div class="brand-bar"></div>
 
   <div class="app">
-    <!-- Sidebar (same as Classic) -->
+    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="logo-row">
         <div class="freddie"></div>
@@ -661,11 +705,7 @@
         <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>Forms</li>
         <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 12 0v2"/></svg>Audience</li>
         <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</li>
-        <ul class="nav-sub">
-          <li class="nav-item">Audience analytics</li>
-          <li class="nav-item">Conversion insights</li>
-          <li class="nav-item">Custom reports</li>
-        </ul>
+        <ul class="nav-sub"><li class="nav-item">Audience analytics</li><li class="nav-item">Conversion insights</li><li class="nav-item">Custom reports</li></ul>
         <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16"/></svg>Content</li>
         <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Integrations</li>
       </ul>
@@ -673,7 +713,6 @@
 
     <!-- Main -->
     <div class="main">
-      <!-- Top bar -->
       <div class="topbar">
         <div style="width: 120px;"></div>
         <div class="search">
@@ -681,13 +720,11 @@
           Search Mailchimp
         </div>
         <button class="expert-btn">
-          Live expert help
-          <span class="expert-badge">3</span>
+          Live expert help <span class="expert-badge">3</span>
         </button>
       </div>
 
       <div class="content">
-        <!-- Breadcrumb + Header -->
         <div class="breadcrumb">All campaigns</div>
         <div class="page-header">
           <div>
@@ -696,31 +733,52 @@
               <span class="campaign-select">The Fall Edit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg></span>
               <span class="mode-label" style="margin-left: 8px;">✦ Sparkle view</span>
             </div>
-            <div class="muted small" style="margin-top: 6px;">Sent Oct 14, 2026 · 12,450 recipients · Template <span class="mono" style="background:var(--mc-bg); padding: 1px 6px; border-radius: 4px;">fall_edit_v2</span></div>
+            <div class="muted small" style="margin-top: 6px;">Sent Oct 14, 2026 · 12,450 recipients · Template <span class="mono" style="background:var(--mc-bg); padding: 1px 6px; border-radius: 4px;">fall_edit_v2</span> · <a href="#" style="color:var(--mc-teal);">View full message</a></div>
           </div>
           <div style="display: flex; gap: 8px;">
+            <button class="btn btn-secondary">Export</button>
             <button class="btn btn-secondary">Switch view ▾</button>
             <button class="btn btn-primary">Actions ▾</button>
           </div>
         </div>
 
-        <!-- Filter bar -->
+        <!-- ============ Mailchimp-style filter bar ============ -->
         <div class="filter-bar">
-          <div class="filter-label">Filters</div>
-          <div class="filter-pill">📅 Last 30 days <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-          <div class="filter-pill">Segment: All subscribers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-          <div class="filter-pill">Country: All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-          <div class="filter-pill">Template: All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-          <div class="filter-pill">Format: All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
-          <div class="filter-pill">Device: All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="filter-field">
+            <div class="filter-field-label">Date range</div>
+            <div class="filter-select">Last 90 days <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </div>
+          <div class="filter-field">
+            <div class="filter-field-label">Compare with</div>
+            <div class="filter-select">Previous quarter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </div>
+          <div class="filter-field">
+            <div class="filter-field-label">Segment</div>
+            <div class="filter-select">All subscribers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </div>
+          <div class="filter-field">
+            <div class="filter-field-label">Conversion metric</div>
+            <div class="filter-select">Order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+          </div>
+          <div class="bot-filter">
+            <span class="bot-dot"></span> Bot filtering on
+          </div>
         </div>
 
-        <!-- ======== Campaign Pulse (funnel + 6 KPIs with sparkle chips) ======== -->
-        <div class="section sparkle-section">
-          <div class="section-head">
+        <!-- ============ 1. Campaign Pulse ============ -->
+        <div class="section">
+          <div class="section-hd">
             <div>
               <div class="section-title">Campaign Pulse</div>
-              <div class="section-sub">The essentials — tap a ✦ chip on any KPI to explore deeper</div>
+              <div class="section-sub">Funnel and 6 hero metrics · ✦ ask about any metric</div>
+            </div>
+            <div class="section-right">
+              <div class="segmented">
+                <button class="seg-btn active">Campaign</button>
+                <button class="seg-btn">Day</button>
+                <button class="seg-btn">Week</button>
+                <button class="seg-btn">Month</button>
+              </div>
             </div>
           </div>
 
@@ -732,170 +790,435 @@
             <div class="funnel-stage"><div class="stage-bar" style="height: 14%; background: var(--mc-wa-green);"></div><div class="stage-label">Converted</div><div class="stage-value">1,718</div><div class="stage-sub">17.7% of click</div></div>
           </div>
 
-          <!-- Cross-cutting sparkle chips -->
-          <div class="cross-chips">
-            <div class="cross-chips-label">Ask about the funnel:</div>
-            <button class="sparkle-chip" data-chip="funnel-drop"><span>✦</span>Why is read→click dropping?</button>
-            <button class="sparkle-chip" data-chip="funnel-country"><span>✦</span>Funnel by country</button>
-            <button class="sparkle-chip" data-chip="funnel-compare"><span>✦</span>Compare to previous campaign</button>
-            <button class="sparkle-chip" data-chip="funnel-device"><span>✦</span>Funnel by device</button>
+          <div style="margin-top: 16px;">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <button class="kpi-ask" data-chip="read-why" title="Why did Read Rate lift?">✦</button>
+                <div class="kpi-label">Read Rate <span class="info">i</span></div>
+                <div class="kpi-value">81.0%</div>
+                <div class="kpi-sub">9,783 read</div>
+                <div class="kpi-trend trend-up">▲ 12.4pp vs. industry</div>
+              </div>
+              <div class="kpi-card">
+                <button class="kpi-ask" data-chip="click-template" title="Which template drove this?">✦</button>
+                <div class="kpi-label">Click Rate <span class="info">i</span></div>
+                <div class="kpi-value">32.1%</div>
+                <div class="kpi-sub">3,137 clicks</div>
+                <div class="kpi-trend trend-up">▲ 4.2pp vs. last</div>
+              </div>
+              <div class="kpi-card">
+                <button class="kpi-ask" data-chip="conv-segment" title="Conversion by segment">✦</button>
+                <div class="kpi-label">Conversion <span class="info">i</span></div>
+                <div class="kpi-value">17.7%</div>
+                <div class="kpi-sub">1,718 orders</div>
+                <div class="kpi-trend trend-up">▲ 2.1pp</div>
+              </div>
+              <div class="kpi-card">
+                <button class="kpi-ask" data-chip="rev-source" title="What drove the revenue?">✦</button>
+                <div class="kpi-label">Revenue <span class="info">i</span></div>
+                <div class="kpi-value">$48,224</div>
+                <div class="kpi-sub">avg $28.07 AOV</div>
+                <div class="kpi-trend trend-up">▲ 18.3%</div>
+              </div>
+              <div class="kpi-card">
+                <button class="kpi-ask" data-chip="rows-efficiency" title="Where are we most efficient?">✦</button>
+                <div class="kpi-label">ROWS <span class="info">i</span></div>
+                <div class="kpi-value">8.4×</div>
+                <div class="kpi-sub">Rev per WA spend</div>
+                <div class="kpi-trend trend-up">▲ 1.2×</div>
+              </div>
+              <div class="kpi-card">
+                <button class="kpi-ask" data-chip="unsub-cohort" title="Who unsubscribed?">✦</button>
+                <div class="kpi-label">Unsub Rate <span class="info">i</span></div>
+                <div class="kpi-value">0.6%</div>
+                <div class="kpi-sub">72 contacts</div>
+                <span class="kpi-tag tag-success">Healthy</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 6 KPIs with sparkle chips -->
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Read Rate</div>
-            <div class="kpi-value">81.0%</div>
-            <div class="kpi-sub">9,783 of 12,077</div>
-            <div class="kpi-trend trend-up">▲ 12.4pp vs. industry</div>
-            <button class="kpi-sparkle-chip" data-chip="read-why"><span class="spk">✦</span>Why did Read Rate lift?</button>
+        <!-- ============ 2. Campaign Conversions (Mailchimp chart) ============ -->
+        <div class="section">
+          <div class="section-hd">
+            <div>
+              <div class="section-title">Conversions by campaign</div>
+              <div class="section-sub">Revenue per campaign · dashed line is previous quarter avg</div>
+            </div>
+            <div class="section-right">
+              <button class="row-sparkle" data-chip="funnel-compare" style="margin-right: 8px;" title="Compare to previous">✦</button>
+              <div class="segmented">
+                <button class="seg-btn active">Campaign</button>
+                <button class="seg-btn">Day</button>
+                <button class="seg-btn">Week</button>
+                <button class="seg-btn">Month</button>
+              </div>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Click Rate</div>
-            <div class="kpi-value">32.1%</div>
-            <div class="kpi-sub">3,137 of 9,783</div>
-            <div class="kpi-trend trend-up">▲ 4.2pp vs. last</div>
-            <button class="kpi-sparkle-chip" data-chip="click-template"><span class="spk">✦</span>Which template drove this?</button>
+
+          <div style="position: relative; padding-left: 48px;">
+            <div class="bar-chart-yaxis">
+              <div>$0</div><div>$5K</div><div>$10K</div><div>$15K</div><div>$20K</div>
+            </div>
+            <div class="bar-chart">
+              <div class="bar-chart-baseline" style="top: 35%;"></div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 55%; background: var(--mc-chart-purple);"></div>
+                <div class="bar-chart-label">You light up<br>my life</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 78%; background: var(--mc-chart-pink);"></div>
+                <div class="bar-chart-label">Welcome series</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 58%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">Floor lamps<br>sale</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 36%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">UP TO 50% OFF</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 92%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">Dining room<br>refresh</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar highlighted" data-value="18,540" style="height: 94%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label"><b>The Fall Edit</b></div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 78%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">Recover<br>abandon carts</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 52%; background: var(--mc-chart-purple);"></div>
+                <div class="bar-chart-label">Get your<br>glow up</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 71%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">New Cozy<br>Lamps</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 15%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">Bathroom<br>lighting</div>
+              </div>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Conversion Rate</div>
-            <div class="kpi-value">17.7%</div>
-            <div class="kpi-sub">1,718 of 9,783 reads</div>
-            <div class="kpi-trend trend-up">▲ 2.1pp vs. last</div>
-            <button class="kpi-sparkle-chip" data-chip="conv-segment"><span class="spk">✦</span>Conversion by segment</button>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Revenue</div>
-            <div class="kpi-value">$48.2K</div>
-            <div class="kpi-sub">from 1,718 orders</div>
-            <div class="kpi-trend trend-up">▲ 18.3%</div>
-            <button class="kpi-sparkle-chip" data-chip="rev-source"><span class="spk">✦</span>What drove the $48K?</button>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">ROWS</div>
-            <div class="kpi-value">8.4×</div>
-            <div class="kpi-sub">Revenue per WA spend</div>
-            <div class="kpi-trend trend-up">▲ 1.2× vs. last</div>
-            <button class="kpi-sparkle-chip" data-chip="rows-efficiency"><span class="spk">✦</span>Where are we most efficient?</button>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Unsub Rate</div>
-            <div class="kpi-value">0.6%</div>
-            <div class="kpi-sub">72 unsubscribes</div>
-            <div class="kpi-trend trend-down">▼ 0.1pp vs. last</div>
-            <button class="kpi-sparkle-chip" data-chip="unsub-cohort"><span class="spk">✦</span>Who unsubscribed?</button>
+          <div class="chart-legend" style="padding-left: 48px;">
+            <div class="legend-item"><div class="legend-sq" style="background: var(--mc-chart-blue);"></div>WhatsApp</div>
+            <div class="legend-item"><div class="legend-sq" style="background: var(--mc-chart-purple);"></div>Email</div>
+            <div class="legend-item"><div class="legend-sq" style="background: var(--mc-chart-pink);"></div>Automation</div>
+            <div class="legend-item"><div style="border-top: 1px dashed var(--mc-danger); width: 16px;"></div>Previous quarter avg</div>
           </div>
         </div>
 
-        <!-- ======== Smart Insights row ======== -->
-        <div class="section sparkle-section" style="margin-top: 20px;">
-          <div class="explore-head">
-            <h2>✦ Smart Insights</h2>
-            <span class="muted small">Top 3 — prioritized by severity × recency × actionability</span>
+        <!-- ============ 3. Smart Insights ============ -->
+        <div class="section">
+          <div class="section-hd">
+            <div>
+              <div class="section-title">✦ Smart Insights</div>
+              <div class="section-sub">Top 3 — prioritized by severity × recency × actionability</div>
+            </div>
+            <div class="section-right">
+              <a class="link-action" style="font-size:13px;">View all 12 signals →</a>
+            </div>
           </div>
+
           <div class="insight-grid">
             <div class="insight-card critical" data-chip="alert-block-spike">
-              <div class="insight-badge">⚡ Critical</div>
-              <div class="insight-rank">01</div>
-              <div class="insight-title">Block rate spiked on flash_deal_v1</div>
-              <div class="insight-text">Current 4.2% vs. 90-day baseline 1.75%. Meta will pause template if next send exceeds 4%.</div>
-              <span class="insight-cta">Explore →</span>
+              <span class="insight-badge critical">⚡ Critical</span>
+              <div class="insight-title">flash_deal_v1 block rate spike</div>
+              <div class="insight-text">Current 4.2% vs. 90-day baseline 1.75%. Meta will auto-pause if next send exceeds 4%.</div>
+              <div class="mini-bars">
+                <div class="mini-bar" style="height: 30%; background: var(--mc-success);"></div>
+                <div class="mini-bar" style="height: 36%; background: var(--mc-success);"></div>
+                <div class="mini-bar" style="height: 48%; background: var(--mc-warning);"></div>
+                <div class="mini-bar" style="height: 72%; background: var(--mc-warning);"></div>
+                <div class="mini-bar" style="height: 100%; background: var(--mc-danger);"></div>
+              </div>
+              <div class="insight-cta"><span>Explore →</span><span class="insight-meta">3h ago</span></div>
             </div>
             <div class="insight-card warning" data-chip="alert-indo-read">
-              <div class="insight-badge" style="background:var(--mc-warning-soft); color:var(--mc-warning-text);">⚠ High-impact</div>
-              <div class="insight-rank">02</div>
+              <span class="insight-badge warning">⚠ High-impact</span>
               <div class="insight-title">Indonesia read rate dropped 8.2pp</div>
-              <div class="insight-text">Likely cause: sends at 2am local time. Shifting to 9am local should recover ~4pp.</div>
-              <span class="insight-cta">Explore →</span>
+              <div class="insight-text">Likely cause: sends at 2am local. Shifting to 9am local recovers ~4pp.</div>
+              <div class="mini-bars">
+                <div class="mini-bar" style="height: 86%; background: var(--mc-chart-blue);"></div>
+                <div class="mini-bar" style="height: 84%; background: var(--mc-chart-blue);"></div>
+                <div class="mini-bar" style="height: 82%; background: var(--mc-chart-blue);"></div>
+                <div class="mini-bar" style="height: 78%; background: var(--mc-warning);"></div>
+                <div class="mini-bar" style="height: 52%; background: var(--mc-danger);"></div>
+              </div>
+              <div class="insight-cta"><span>Explore →</span><span class="insight-meta">1h ago</span></div>
             </div>
             <div class="insight-card success" data-chip="alert-outperform">
-              <div class="insight-badge" style="background:var(--mc-success-soft); color:var(--mc-success-text);">✓ Opportunity</div>
-              <div class="insight-rank">03</div>
+              <span class="insight-badge success">✓ Opportunity</span>
               <div class="insight-title">Conversion pacing +22% vs. last 4</div>
-              <div class="insight-text">1,718 conversions at 72hr mark vs. 1,212 avg. Draft exec update?</div>
-              <span class="insight-cta">Explore →</span>
+              <div class="insight-text">1,718 conversions at 72hr vs. 1,212 avg. Capture for Q4 review.</div>
+              <div class="mini-bars">
+                <div class="mini-bar" style="height: 58%; background: var(--mc-chart-blue);"></div>
+                <div class="mini-bar" style="height: 66%; background: var(--mc-chart-blue);"></div>
+                <div class="mini-bar" style="height: 70%; background: var(--mc-chart-blue);"></div>
+                <div class="mini-bar" style="height: 78%; background: var(--mc-chart-blue);"></div>
+                <div class="mini-bar" style="height: 100%; background: var(--mc-success);"></div>
+              </div>
+              <div class="insight-cta"><span>Explore →</span><span class="insight-meta">Just now</span></div>
             </div>
           </div>
         </div>
 
-        <!-- ======== Explore Deeper grid ======== -->
+        <!-- ============ 4. Marketing Funnel (Email/SMS/WhatsApp) ============ -->
         <div class="section">
-          <div class="explore-head">
-            <h2>Explore Deeper</h2>
-            <span class="muted small">Tap any chip to open a focused view with narrative + next steps</span>
+          <div class="section-hd">
+            <div>
+              <div class="section-title">Marketing funnel</div>
+              <div class="section-sub">This campaign across channels</div>
+            </div>
+            <div class="section-right">
+              <button class="row-sparkle" data-chip="funnel-device" title="Break by device">✦</button>
+            </div>
           </div>
 
-          <div class="explore-grid">
-            <!-- Delivery -->
-            <div class="explore-card">
-              <div class="explore-title"><div class="explore-icon ic-1">📬</div>Delivery & Reach</div>
-              <div class="explore-sub">97.0% delivered · 373 bounces across 6 reasons</div>
-              <div class="explore-chips">
-                <button class="sparkle-chip" data-chip="delivery-bounce"><span>✦</span>Show bounce reasons</button>
-                <button class="sparkle-chip" data-chip="delivery-latency"><span>✦</span>Latency distribution</button>
-                <button class="sparkle-chip alert-variant" data-chip="delivery-scrub"><span>✦</span>Scrub inactive list</button>
+          <div class="funnel-cards">
+            <div class="funnel-card">
+              <div class="funnel-card-head">
+                <div class="funnel-card-title">Email funnel</div>
+                <div class="funnel-card-rate-count">
+                  <button class="rc-btn active">Rate</button>
+                  <button class="rc-btn">Count</button>
+                </div>
+              </div>
+              <div class="mini-funnel">
+                <div class="mf-stage"><div class="mf-bar" style="height: 100%; background: var(--mc-chart-blue);"></div><div class="mf-value">100%</div><div class="mf-label">Sent</div></div>
+                <div class="mf-stage"><div class="mf-bar" style="height: 99%; background: var(--mc-chart-blue);"></div><div class="mf-value">99%</div><div class="mf-label">Deliv</div></div>
+                <div class="mf-stage"><div class="mf-bar" style="height: 45%; background: var(--mc-chart-blue);"></div><div class="mf-value">45%</div><div class="mf-label">Open</div></div>
+                <div class="mf-stage"><div class="mf-bar" style="height: 25%; background: var(--mc-chart-blue);"></div><div class="mf-value">25%</div><div class="mf-label">Click</div></div>
               </div>
             </div>
-            <!-- Engagement -->
-            <div class="explore-card">
-              <div class="explore-title"><div class="explore-icon ic-2">👀</div>Engagement</div>
-              <div class="explore-sub">81% read · 8.3% reply · 3m14s open velocity</div>
-              <div class="explore-chips">
-                <button class="sparkle-chip" data-chip="eng-replies"><span>✦</span>Reply sentiment</button>
-                <button class="sparkle-chip" data-chip="eng-hourly"><span>✦</span>Reads by hour</button>
-                <button class="sparkle-chip" data-chip="eng-button"><span>✦</span>Button CTR breakdown</button>
+            <div class="funnel-card">
+              <div class="funnel-card-head">
+                <div class="funnel-card-title">SMS funnel</div>
+                <div class="funnel-card-rate-count">
+                  <button class="rc-btn active">Rate</button>
+                  <button class="rc-btn">Count</button>
+                </div>
+              </div>
+              <div class="mini-funnel">
+                <div class="mf-stage"><div class="mf-bar" style="height: 100%; background: var(--mc-chart-purple);"></div><div class="mf-value">100%</div><div class="mf-label">Sent</div></div>
+                <div class="mf-stage"><div class="mf-bar" style="height: 99%; background: var(--mc-chart-purple);"></div><div class="mf-value">99%</div><div class="mf-label">Deliv</div></div>
+                <div class="mf-stage"><div class="mf-bar" style="height: 25%; background: var(--mc-chart-purple);"></div><div class="mf-value">25%</div><div class="mf-label">Click</div></div>
               </div>
             </div>
-            <!-- Conversion -->
-            <div class="explore-card">
-              <div class="explore-title"><div class="explore-icon ic-3">💰</div>Conversion</div>
-              <div class="explore-sub">$48K revenue · $28 AOV · 7-day window</div>
-              <div class="explore-chips">
-                <button class="sparkle-chip" data-chip="conv-segment"><span>✦</span>By segment</button>
-                <button class="sparkle-chip" data-chip="conv-attribution"><span>✦</span>Attribution window</button>
-                <button class="sparkle-chip" data-chip="conv-products"><span>✦</span>Top products</button>
+            <div class="funnel-card" style="border-color: var(--mc-wa-green); background: linear-gradient(180deg, rgba(37,211,102,0.03), #fff);">
+              <div class="funnel-card-head">
+                <div class="funnel-card-title">WhatsApp funnel <span class="kpi-tag tag-wa" style="margin-left:4px;">Best</span></div>
+                <div class="funnel-card-rate-count">
+                  <button class="rc-btn active">Rate</button>
+                  <button class="rc-btn">Count</button>
+                </div>
               </div>
-            </div>
-            <!-- Channel Health -->
-            <div class="explore-card">
-              <div class="explore-title"><div class="explore-icon ic-4">🛡️</div>Channel Health</div>
-              <div class="explore-sub">Quality: High · Limit: 100K/24h · 0 violations</div>
-              <div class="explore-chips">
-                <button class="sparkle-chip" data-chip="health-template"><span>✦</span>Template quality</button>
-                <button class="sparkle-chip" data-chip="health-limit"><span>✦</span>Can we send more?</button>
-                <button class="sparkle-chip" data-chip="health-blocks"><span>✦</span>Recent blocks</button>
-              </div>
-            </div>
-            <!-- Cost -->
-            <div class="explore-card">
-              <div class="explore-title"><div class="explore-icon ic-5">📊</div>Cost Economics</div>
-              <div class="explore-sub">$5,740 spend · ROWS 8.4× · $1,142 wasted</div>
-              <div class="explore-chips">
-                <button class="sparkle-chip" data-chip="cost-wasted"><span>✦</span>What's wasted spend?</button>
-                <button class="sparkle-chip" data-chip="cost-template"><span>✦</span>Spend by template</button>
-                <button class="sparkle-chip alert-variant" data-chip="cost-save"><span>✦</span>Where can we save?</button>
-              </div>
-            </div>
-            <!-- Intelligence -->
-            <div class="explore-card">
-              <div class="explore-title"><div class="explore-icon ic-6">🧠</div>Intelligence</div>
-              <div class="explore-sub">3 anomalies · 2 template risks · 1 fatigue cohort</div>
-              <div class="explore-chips">
-                <button class="sparkle-chip" data-chip="intel-anomalies"><span>✦</span>Active anomalies</button>
-                <button class="sparkle-chip" data-chip="intel-churn"><span>✦</span>Churn risk contacts</button>
-                <button class="sparkle-chip" data-chip="intel-sendtime"><span>✦</span>Optimal send time</button>
+              <div class="mini-funnel">
+                <div class="mf-stage"><div class="mf-bar" style="height: 100%; background: var(--mc-wa-green);"></div><div class="mf-value">100%</div><div class="mf-label">Sent</div></div>
+                <div class="mf-stage"><div class="mf-bar" style="height: 97%; background: var(--mc-wa-green);"></div><div class="mf-value">97%</div><div class="mf-label">Deliv</div></div>
+                <div class="mf-stage"><div class="mf-bar" style="height: 81%; background: var(--mc-wa-green);"></div><div class="mf-value">81%</div><div class="mf-label">Read</div></div>
+                <div class="mf-stage"><div class="mf-bar" style="height: 32%; background: var(--mc-wa-green);"></div><div class="mf-value">32%</div><div class="mf-label">Click</div></div>
               </div>
             </div>
           </div>
         </div>
 
-        <div style="height: 80px;"></div>
+        <!-- ============ 5. Template quality monitor ============ -->
+        <div class="section">
+          <div class="section-hd">
+            <div>
+              <div class="section-title">Template quality monitor</div>
+              <div class="section-sub">5 active templates · 1 needs attention</div>
+            </div>
+            <div class="section-right">
+              <button class="btn btn-secondary">Manage templates</button>
+            </div>
+          </div>
+
+          <table class="template-table">
+            <thead>
+              <tr>
+                <th>Template</th><th>Category</th><th>Quality</th>
+                <th class="num">Sends (7d)</th>
+                <th class="num">Block Rate</th>
+                <th class="num">Approval</th>
+                <th></th>
+                <th style="width: 40px;"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">fall_edit_v2</td><td>Marketing</td>
+                <td><span class="dot dot-green"></span>High</td>
+                <td class="num">12,450</td><td class="num">0.34%</td>
+                <td class="num"><span class="kpi-tag tag-success">Approved</span></td>
+                <td><a class="link-action">View details →</a></td>
+                <td><button class="row-sparkle" data-chip="click-template" title="Why is this outperforming?">✦</button></td>
+              </tr>
+              <tr>
+                <td class="mono">flash_deal_v1</td><td>Marketing</td>
+                <td><span class="dot dot-yellow"></span>Medium</td>
+                <td class="num">8,122</td><td class="num">1.8%</td>
+                <td class="num"><span class="kpi-tag tag-warning">Approved</span></td>
+                <td><a class="link-action">Review now →</a></td>
+                <td><button class="row-sparkle" data-chip="alert-block-spike" title="Deep dive on block spike">✦</button></td>
+              </tr>
+              <tr>
+                <td class="mono">shipping_update_v3</td><td>Utility</td>
+                <td><span class="dot dot-green"></span>High</td>
+                <td class="num">22,400</td><td class="num">0.08%</td>
+                <td class="num"><span class="kpi-tag tag-success">Approved</span></td>
+                <td><a class="link-action">View details →</a></td>
+                <td><button class="row-sparkle" data-chip="health-template" title="Ask about this template">✦</button></td>
+              </tr>
+              <tr>
+                <td class="mono" style="color: var(--mc-danger-text);">cart_abandon_v2</td><td>Marketing</td>
+                <td><span class="dot dot-red"></span>Low</td>
+                <td class="num">1,840</td><td class="num" style="color: var(--mc-danger-text); font-weight: 700;">4.2%</td>
+                <td class="num"><span class="kpi-tag tag-danger">At risk</span></td>
+                <td><a class="link-action" style="color:var(--mc-danger);">Pause template →</a></td>
+                <td><button class="row-sparkle" data-chip="alert-block-spike" title="Why is this failing?">✦</button></td>
+              </tr>
+              <tr>
+                <td class="mono">otp_v1</td><td>Authentication</td>
+                <td><span class="dot dot-green"></span>High</td>
+                <td class="num">45,910</td><td class="num">0.01%</td>
+                <td class="num"><span class="kpi-tag tag-success">Approved</span></td>
+                <td><a class="link-action">View details →</a></td>
+                <td><button class="row-sparkle" data-chip="health-template" title="Ask">✦</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ============ 6. Delivery performance ============ -->
+        <div class="section">
+          <div class="section-hd">
+            <div>
+              <div class="section-title">Delivery performance</div>
+              <div class="section-sub">Health of this campaign's sends</div>
+            </div>
+            <div class="section-right">
+              <button class="row-sparkle" data-chip="delivery-bounce" title="Bounce reason breakdown">✦</button>
+            </div>
+          </div>
+
+          <div class="dp-kpis">
+            <div class="dp-kpi">
+              <div class="dp-kpi-label">Undelivered rate</div>
+              <div class="dp-kpi-value">3.0%</div>
+              <span class="dp-kpi-status status-attention">Needs attention</span>
+            </div>
+            <div class="dp-kpi">
+              <div class="dp-kpi-label">Undelivered</div>
+              <div class="dp-kpi-value">373</div>
+              <span class="dp-kpi-status status-healthy">Healthy</span>
+            </div>
+            <div class="dp-kpi">
+              <div class="dp-kpi-label">Unsubscribe rate</div>
+              <div class="dp-kpi-value">0.6%</div>
+              <span class="dp-kpi-status status-healthy">Healthy</span>
+            </div>
+            <div class="dp-kpi">
+              <div class="dp-kpi-label">Unsubscribes</div>
+              <div class="dp-kpi-value">72</div>
+              <span class="dp-kpi-status status-healthy">Healthy</span>
+            </div>
+            <div class="dp-kpi">
+              <div class="dp-kpi-label">Delivery rate</div>
+              <div class="dp-kpi-value">97.0%</div>
+              <span class="dp-kpi-status status-healthy">Healthy</span>
+            </div>
+            <div class="dp-kpi">
+              <div class="dp-kpi-label">Deliveries</div>
+              <div class="dp-kpi-value">12,077</div>
+              <span class="dp-kpi-status status-healthy">Healthy</span>
+            </div>
+          </div>
+
+          <div style="position: relative; padding-left: 48px;">
+            <div class="bar-chart-yaxis">
+              <div>0%</div><div>1%</div><div>2%</div><div>3%</div><div>4%</div>
+            </div>
+            <div class="bar-chart" style="height: 150px;">
+              <div class="bar-chart-baseline" style="top: 40%; border-top-color: var(--mc-danger);"></div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 20%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">You light up</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 18%; background: var(--mc-chart-pink);"></div>
+                <div class="bar-chart-label">Welcome series</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 22%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">Floor lamps</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 25%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">Dining refresh</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar highlighted" data-value="0.6%" style="height: 16%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label"><b>Fall Edit</b></div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 84%; background: var(--mc-danger);"></div>
+                <div class="bar-chart-label" style="color: var(--mc-danger-text); font-weight: 600;">cart_abandon</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 30%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">Back in stock</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 22%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">New Cozy</div>
+              </div>
+              <div class="bar-chart-col">
+                <div class="bar-chart-bar" style="height: 20%; background: var(--mc-chart-blue);"></div>
+                <div class="bar-chart-label">Bathroom</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-legend" style="padding-left: 48px;">
+            <div class="legend-item"><div class="legend-sq" style="background: var(--mc-chart-blue);"></div>WhatsApp</div>
+            <div class="legend-item"><div class="legend-sq" style="background: var(--mc-chart-pink);"></div>Automation</div>
+            <div class="legend-item"><div style="border-top: 1px dashed var(--mc-danger); width: 16px;"></div>Previous quarter avg</div>
+          </div>
+        </div>
+
+        <!-- ============ 7. Ask anything about WhatsApp ============ -->
+        <div class="section" style="background: linear-gradient(180deg, #FAFAFF 0%, #FFFFFF 60%); border-color: var(--sparkle-border);">
+          <div class="section-hd">
+            <div>
+              <div class="section-title">✦ Ask anything about this campaign</div>
+              <div class="section-sub">Try a prompt, or tap any ✦ on the page</div>
+            </div>
+            <div class="section-right">
+              <a class="link-action" data-chip="funnel-compare">Open Agent mode for full conversation →</a>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+            <button class="followup-chip" data-chip="save-money">Where can we save money?</button>
+            <button class="followup-chip" data-chip="churn-risk">Who is at churn risk?</button>
+            <button class="followup-chip" data-chip="rev-source">What drove the $48K?</button>
+            <button class="followup-chip" data-chip="funnel-country">Funnel by country</button>
+            <button class="followup-chip" data-chip="funnel-drop">Why is read→click dropping?</button>
+            <button class="followup-chip" data-chip="conv-segment">Conversion by segment</button>
+          </div>
+        </div>
+
+        <div style="height: 60px;"></div>
       </div>
     </div>
   </div>
 
-  <!-- ============ Side Rail (hidden by default) ============ -->
+  <!-- Side Rail -->
   <div class="rail-backdrop" id="rail-backdrop"></div>
   <aside class="rail" id="rail" aria-hidden="true">
     <div class="rail-head">
@@ -904,11 +1227,9 @@
         <div id="rail-title">Rail title</div>
         <div class="rail-meta" id="rail-meta">Generated from current filters</div>
       </div>
-      <button class="rail-close" id="rail-close" title="Close">×</button>
+      <button class="rail-close" id="rail-close">×</button>
     </div>
-    <div class="rail-body" id="rail-body">
-      <!-- content injected by JS -->
-    </div>
+    <div class="rail-body" id="rail-body"></div>
     <div class="rail-ask">
       <div class="ask-field">
         <span style="color: var(--sparkle);">✦</span>
@@ -926,496 +1247,256 @@
   </div>
 
   <script>
-    // ===================== Chip Registry (mock "LLM" responses) =====================
+    // Chip registry (same data model as before, trimmed for brevity)
     const CHIPS = {
-      // ----- KPI contextual chips -----
       'read-why': {
         title: 'Why did Read Rate lift?',
-        narrative: 'Read rate is <b>81.0%</b>, up <b>12.4pp vs. industry</b>. The lift is driven by three factors: (1) cleaner audience — VIP & Engaged segments represent 48% of sends vs. 32% in last campaign, (2) hero image loads in &lt;1s p50 (previously 2.4s), (3) subject line "The Fall Edit is here" outperforms last campaign\'s "New arrivals" by 9.1pp.',
+        narrative: 'Read rate is <b>81.0%</b>, up <b>12.4pp vs. industry</b>. Three factors: (1) cleaner audience — VIP/Engaged is 48% of sends vs. 32% last time, (2) hero image loads &lt;1s p50 (was 2.4s), (3) subject line outperforms by 9.1pp.',
         viz: { type: 'bars', title: 'Contributing factors (pp lift)', data: [
-          { label: 'Cleaner audience mix',     pct: 48, color: 'var(--mc-chart-blue)',   value: '+5.4pp' },
-          { label: 'Faster hero image load',   pct: 28, color: 'var(--mc-chart-purple)', value: '+3.1pp' },
-          { label: 'Stronger subject pattern', pct: 18, color: 'var(--mc-chart-pink)',   value: '+2.0pp' },
-          { label: 'Meta pipeline improvements', pct: 6, color: 'var(--mc-chart-teal)',  value: '+0.7pp' }
+          { label: 'Cleaner audience mix', pct: 100, color: 'var(--mc-chart-blue)', value: '+5.4pp' },
+          { label: 'Faster hero image', pct: 58, color: 'var(--mc-chart-purple)', value: '+3.1pp' },
+          { label: 'Stronger subject', pct: 37, color: 'var(--mc-chart-pink)', value: '+2.0pp' },
+          { label: 'Meta pipeline', pct: 13, color: 'var(--mc-chart-teal)', value: '+0.7pp' }
         ]},
         followups: [
           { label: 'Break down by segment', chip: 'conv-segment' },
-          { label: 'Compare to previous campaign', chip: 'funnel-compare' },
-          { label: 'Which hour had best read velocity?', chip: 'eng-hourly' }
+          { label: 'Compare to previous campaign', chip: 'funnel-compare' }
         ]
       },
       'click-template': {
         title: 'Which template drove Click Rate?',
-        narrative: 'Three templates contributed to the <b>32.1% Click Rate</b>. <b>fall_edit_v2</b> leads at <b>34.8%</b> — dominant due to 81% of volume. <b>flash_deal_v1</b> has the highest CTR at 41.2% but only 12% of volume, and its block rate is rising.',
+        narrative: '<b>fall_edit_v2</b> leads at 34.8% — 81% of volume. <b>flash_deal_v1</b> has 41.2% CTR but only 12% of volume, and its block rate is rising.',
         viz: { type: 'bars', title: 'Click rate by template', data: [
-          { label: 'flash_deal_v1',      pct: 100, color: 'var(--mc-warning)',     value: '41.2%' },
-          { label: 'fall_edit_v2',       pct: 84,  color: 'var(--mc-chart-blue)',  value: '34.8%' },
-          { label: 'cart_abandon_v2',    pct: 60,  color: 'var(--mc-danger)',      value: '24.9%' },
-          { label: 'shipping_update_v3', pct: 38,  color: 'var(--mc-chart-teal)',  value: '15.6%' }
+          { label: 'flash_deal_v1', pct: 100, color: 'var(--mc-warning)', value: '41.2%' },
+          { label: 'fall_edit_v2', pct: 84, color: 'var(--mc-chart-blue)', value: '34.8%' },
+          { label: 'cart_abandon_v2', pct: 60, color: 'var(--mc-danger)', value: '24.9%' },
+          { label: 'shipping_update_v3', pct: 38, color: 'var(--mc-chart-teal)', value: '15.6%' }
         ]},
         followups: [
           { label: 'Why is flash_deal_v1 so high?', chip: 'alert-block-spike' },
-          { label: 'Top interactive elements', chip: 'eng-button' },
-          { label: 'Reply sentiment per template', chip: 'eng-replies' }
+          { label: 'Reply sentiment per template', chip: 'delivery-bounce' }
         ]
       },
       'conv-segment': {
         title: 'Conversion by segment',
-        narrative: '<b>VIP (top 10%)</b> converts at <b>34.1%</b> and drives <b>$17.4K / 36%</b> of revenue on only 10% of sends. <b>At-risk</b> cohort converts at 4.1% — consider reducing sends to this group to save $420 in wasted spend.',
+        narrative: '<b>VIP (top 10%)</b> converts at <b>34.1%</b> and drives <b>$17.4K / 36%</b> of revenue on only 10% of sends. At-risk converts at 4.1% — cut frequency to save $420/mo.',
         viz: { type: 'bars', title: 'Conversion rate by segment', data: [
-          { label: 'VIP (top 10%)',   pct: 100, color: 'var(--mc-success)',      value: '34.1%' },
-          { label: 'Engaged',         pct: 66,  color: 'var(--mc-chart-blue)',   value: '22.4%' },
-          { label: 'New subscribers', pct: 35,  color: 'var(--mc-chart-purple)', value: '11.8%' },
-          { label: 'Reactivation',    pct: 18,  color: 'var(--mc-chart-teal)',   value: '6.2%' },
-          { label: 'At-risk (90d)',   pct: 12,  color: 'var(--mc-danger)',       value: '4.1%' }
+          { label: 'VIP (top 10%)', pct: 100, color: 'var(--mc-success)', value: '34.1%' },
+          { label: 'Engaged', pct: 66, color: 'var(--mc-chart-blue)', value: '22.4%' },
+          { label: 'New subscribers', pct: 35, color: 'var(--mc-chart-purple)', value: '11.8%' },
+          { label: 'Reactivation', pct: 18, color: 'var(--mc-chart-teal)', value: '6.2%' },
+          { label: 'At-risk (90d)', pct: 12, color: 'var(--mc-danger)', value: '4.1%' }
         ]},
         followups: [
-          { label: 'Pause sends to At-risk segment', chip: 'cost-save' },
-          { label: 'VIP retention strategy', chip: 'intel-churn' },
-          { label: 'Revenue per segment', chip: 'rev-source' }
+          { label: 'Pause sends to At-risk', chip: 'save-money' },
+          { label: 'VIP retention strategy', chip: 'churn-risk' }
         ]
       },
       'rev-source': {
         title: 'What drove the $48K?',
-        narrative: '<b>$48,224</b> attributed to this campaign. Revenue concentrates in <b>VIP (36%)</b> and <b>Engaged (39%)</b>. Top product: "Linen throw pillow" generated $8.2K from 287 orders with 3.1× the AOV of other items.',
+        narrative: '<b>$48,224</b> attributed. Revenue concentrates: VIP 36%, Engaged 39%. Top product: <b>Linen throw pillow</b> — $8.2K from 287 orders with 3.1× AOV vs. other items.',
         viz: { type: 'metric-grid', data: [
           { label: 'Revenue', value: '$48,224', sub: '1,718 orders' },
-          { label: 'AOV',     value: '$28.07',  sub: '▼ 2.1%' },
-          { label: 'RPR',     value: '$3.87',   sub: '▲ $0.52' },
-          { label: 'ROWS',    value: '8.4×',    sub: '▲ 1.2×' }
+          { label: 'AOV', value: '$28.07', sub: '▼ 2.1%' },
+          { label: 'RPR', value: '$3.87', sub: '▲ $0.52' },
+          { label: 'ROWS', value: '8.4×', sub: '▲ 1.2×' }
         ]},
         followups: [
-          { label: 'Top products', chip: 'conv-products' },
-          { label: 'By segment', chip: 'conv-segment' },
-          { label: 'Attribution window impact', chip: 'conv-attribution' }
+          { label: 'Top products', chip: 'rev-source' },
+          { label: 'By segment', chip: 'conv-segment' }
         ]
       },
       'rows-efficiency': {
         title: 'Where are we most efficient?',
-        narrative: 'ROWS of <b>8.4×</b> campaign-wide. VIP segment alone is <b>14.4×</b> — 3× more efficient than New subscribers. Recommend increasing send frequency to VIP by 20% while reducing At-risk sends by 50%.',
+        narrative: 'ROWS <b>8.4×</b> campaign-wide. VIP segment alone is <b>14.4×</b> — 3× more efficient than New subscribers. Recommend +20% VIP frequency, -50% At-risk.',
         viz: { type: 'bars', title: 'ROWS by segment', data: [
-          { label: 'VIP',             pct: 100, color: 'var(--mc-success)',      value: '14.4×' },
-          { label: 'Engaged',         pct: 68,  color: 'var(--mc-chart-blue)',   value: '9.8×' },
-          { label: 'New subscribers', pct: 41,  color: 'var(--mc-chart-purple)', value: '5.9×' },
-          { label: 'Reactivation',    pct: 17,  color: 'var(--mc-chart-teal)',   value: '2.4×' },
-          { label: 'At-risk',         pct: 11,  color: 'var(--mc-danger)',       value: '1.6×' }
+          { label: 'VIP', pct: 100, color: 'var(--mc-success)', value: '14.4×' },
+          { label: 'Engaged', pct: 68, color: 'var(--mc-chart-blue)', value: '9.8×' },
+          { label: 'New subscribers', pct: 41, color: 'var(--mc-chart-purple)', value: '5.9×' },
+          { label: 'Reactivation', pct: 17, color: 'var(--mc-chart-teal)', value: '2.4×' },
+          { label: 'At-risk', pct: 11, color: 'var(--mc-danger)', value: '1.6×' }
         ]},
         followups: [
-          { label: 'Increase VIP frequency', chip: 'cost-save' },
-          { label: 'Spend breakdown', chip: 'cost-template' },
-          { label: 'Churn risk', chip: 'intel-churn' }
+          { label: 'Increase VIP frequency', chip: 'save-money' },
+          { label: 'Churn risk', chip: 'churn-risk' }
         ]
       },
       'unsub-cohort': {
         title: 'Who unsubscribed?',
-        narrative: '<b>72 contacts</b> unsubscribed (0.6%, healthy). Concentrated in contacts with <b>6+ messages this week</b> (41 of 72 / 57%) — classic fatigue signal. Moving this cohort to low-frequency segment would prevent ~25 further unsubs/month.',
-        viz: { type: 'bars', title: 'Unsub breakdown by message count this week', data: [
-          { label: '6+ messages',  pct: 100, color: 'var(--mc-danger)',      value: '41 · 57%' },
-          { label: '4–5 messages', pct: 45,  color: 'var(--mc-warning)',     value: '19 · 26%' },
-          { label: '2–3 messages', pct: 20,  color: 'var(--mc-chart-blue)',  value: '9 · 12%' },
-          { label: '1 message',    pct: 7,   color: 'var(--mc-chart-teal)',  value: '3 · 5%' }
+        narrative: '<b>72 contacts</b> unsubscribed. 57% from the <b>6+ messages/week cohort</b> — classic fatigue. Moving them to low-frequency prevents ~25 further unsubs/mo.',
+        viz: { type: 'bars', title: 'Unsubs by send count this week', data: [
+          { label: '6+ messages', pct: 100, color: 'var(--mc-danger)', value: '41 · 57%' },
+          { label: '4–5 messages', pct: 45, color: 'var(--mc-warning)', value: '19 · 26%' },
+          { label: '2–3 messages', pct: 20, color: 'var(--mc-chart-blue)', value: '9 · 12%' },
+          { label: '1 message', pct: 7, color: 'var(--mc-chart-teal)', value: '3 · 5%' }
         ]},
-        followups: [
-          { label: 'Move fatigued to low-freq segment', chip: 'cost-save' },
-          { label: 'Fatigue cohort details', chip: 'intel-anomalies' },
-          { label: 'Unsub by template', chip: 'eng-replies' }
-        ]
+        followups: [{ label: 'Move fatigued to low-freq', chip: 'save-money' }]
       },
-
-      // ----- Cross-cutting funnel chips -----
       'funnel-drop': {
         title: 'Why is read→click dropping?',
-        narrative: 'The <b>48pp drop from read to click</b> is within the WhatsApp industry baseline (typically 40–55pp). However, it\'s <b>5pp wider than our 90-day average</b>. The widening is driven by the new interactive list format — users read but don\'t tap through to browse.',
+        narrative: 'The <b>48pp drop</b> from read→click is within industry baseline (40–55pp) but <b>5pp wider</b> than our 90-day average. The widening is driven by the new interactive list format.',
         viz: { type: 'bars', title: 'Drop by format', data: [
-          { label: 'Interactive list',      pct: 100, color: 'var(--mc-warning)',    value: '52pp' },
-          { label: 'Single button CTA',     pct: 72,  color: 'var(--mc-chart-blue)', value: '37pp' },
-          { label: 'Multi-button',          pct: 62,  color: 'var(--mc-success)',    value: '32pp' },
-          { label: 'Media + URL',           pct: 88,  color: 'var(--mc-chart-pink)', value: '46pp' }
+          { label: 'Interactive list', pct: 100, color: 'var(--mc-warning)', value: '52pp' },
+          { label: 'Single button', pct: 72, color: 'var(--mc-chart-blue)', value: '37pp' },
+          { label: 'Multi-button', pct: 62, color: 'var(--mc-success)', value: '32pp' },
+          { label: 'Media + URL', pct: 88, color: 'var(--mc-chart-pink)', value: '46pp' }
         ]},
         followups: [
           { label: 'Test single-button version', chip: 'click-template' },
-          { label: 'Compare to previous campaign', chip: 'funnel-compare' },
-          { label: 'Button CTR breakdown', chip: 'eng-button' }
+          { label: 'Compare to previous', chip: 'funnel-compare' }
         ]
       },
       'funnel-country': {
         title: 'Funnel by country',
-        narrative: '<b>US (43% of sends)</b> has the healthiest funnel — 84% read, 35% click. <b>Indonesia</b> lags: 69.8% read (down 8.2pp) — timezone issue. Brazil and India outperform baseline on replies due to WhatsApp-native culture.',
+        narrative: 'US (43% of sends) is healthiest — 84% read, 35% click. Indonesia lags: 69.8% read (down 8.2pp) — timezone issue. Brazil and India outperform on replies due to WhatsApp-native culture.',
         viz: { type: 'bars', title: 'Read rate by country', data: [
-          { label: 'Brazil',    pct: 100, color: 'var(--mc-success)',      value: '88.1%' },
-          { label: 'India',     pct: 98,  color: 'var(--mc-chart-blue)',   value: '86.2%' },
-          { label: 'US',        pct: 95,  color: 'var(--mc-chart-purple)', value: '83.9%' },
-          { label: 'UK',        pct: 89,  color: 'var(--mc-chart-teal)',   value: '78.4%' },
-          { label: 'Indonesia', pct: 79,  color: 'var(--mc-danger)',       value: '69.8%' }
+          { label: 'Brazil', pct: 100, color: 'var(--mc-success)', value: '88.1%' },
+          { label: 'India', pct: 98, color: 'var(--mc-chart-blue)', value: '86.2%' },
+          { label: 'US', pct: 95, color: 'var(--mc-chart-purple)', value: '83.9%' },
+          { label: 'UK', pct: 89, color: 'var(--mc-chart-teal)', value: '78.4%' },
+          { label: 'Indonesia', pct: 79, color: 'var(--mc-danger)', value: '69.8%' }
         ]},
         followups: [
           { label: 'Fix Indonesia send time', chip: 'alert-indo-read' },
-          { label: 'Conversion by country', chip: 'conv-segment' },
-          { label: 'Reply rates by country', chip: 'eng-replies' }
+          { label: 'Conversion by country', chip: 'conv-segment' }
         ]
       },
       'funnel-compare': {
         title: 'Compare to previous campaign',
-        narrative: 'Vs. <b>The Autumn Edit (Sept 30)</b>, this campaign is ahead on every metric. Read rate +3.2pp, click rate +4.2pp, ROWS +1.2×. Most of the lift comes from segment mix — we tilted toward VIP/Engaged by 11pp.',
-        viz: { type: 'bars', title: 'This campaign vs. The Autumn Edit', data: [
-          { label: 'Read rate',       pct: 100, color: 'var(--mc-chart-blue)', value: '81.0% (was 77.8%)' },
-          { label: 'Click rate',      pct: 80,  color: 'var(--mc-chart-purple)', value: '32.1% (was 27.9%)' },
-          { label: 'Conversion rate', pct: 65,  color: 'var(--mc-chart-pink)',   value: '17.7% (was 15.6%)' },
-          { label: 'ROWS',            pct: 72,  color: 'var(--mc-success)',      value: '8.4× (was 7.2×)' }
+        narrative: 'Vs. <b>The Autumn Edit (Sept 30)</b>: Read +3.2pp, Click +4.2pp, Conversion +2.1pp, ROWS +1.2×. Most of the lift is segment mix — we tilted toward VIP/Engaged by 11pp.',
+        viz: { type: 'bars', title: 'This campaign vs. Autumn Edit', data: [
+          { label: 'Read rate', pct: 100, color: 'var(--mc-chart-blue)', value: '81.0% (was 77.8%)' },
+          { label: 'Click rate', pct: 80, color: 'var(--mc-chart-purple)', value: '32.1% (was 27.9%)' },
+          { label: 'Conv rate', pct: 65, color: 'var(--mc-chart-pink)', value: '17.7% (was 15.6%)' },
+          { label: 'ROWS', pct: 72, color: 'var(--mc-success)', value: '8.4× (was 7.2×)' }
         ]},
         followups: [
           { label: 'What changed in segment mix?', chip: 'conv-segment' },
-          { label: 'Apply winning patterns', chip: 'intel-sendtime' },
-          { label: 'Draft exec update', chip: 'alert-outperform' }
+          { label: 'Apply winning patterns', chip: 'click-template' }
         ]
       },
       'funnel-device': {
         title: 'Funnel by device',
-        narrative: '<b>iOS users</b> show higher read rate (83.8%) but Android converts better (19.4%). The gap is widest on video content — Android completion is 68% vs iOS 55% (likely autoplay-default differences).',
+        narrative: '<b>iOS</b> reads better (83.8%) but <b>Android</b> converts better (19.4%). Gap is widest on video — Android completion 68% vs iOS 55%.',
         viz: { type: 'bars', title: 'Read & click by device', data: [
-          { label: 'iOS Read',     pct: 100, color: 'var(--mc-chart-blue)',   value: '83.8%' },
-          { label: 'Android Read', pct: 92,  color: 'var(--mc-chart-purple)', value: '78.4%' },
-          { label: 'iOS Click',    pct: 39,  color: 'var(--mc-chart-blue)',   value: '30.2%' },
-          { label: 'Android Click', pct: 42,  color: 'var(--mc-chart-purple)', value: '33.7%' }
+          { label: 'iOS Read', pct: 100, color: 'var(--mc-chart-blue)', value: '83.8%' },
+          { label: 'Android Read', pct: 92, color: 'var(--mc-chart-purple)', value: '78.4%' },
+          { label: 'iOS Click', pct: 39, color: 'var(--mc-chart-blue)', value: '30.2%' },
+          { label: 'Android Click', pct: 42, color: 'var(--mc-chart-purple)', value: '33.7%' }
         ]},
-        followups: [
-          { label: 'Video performance by device', chip: 'eng-button' },
-          { label: 'Conversion by device', chip: 'conv-segment' },
-          { label: 'Reads by hour', chip: 'eng-hourly' }
-        ]
+        followups: [{ label: 'Conversion by device', chip: 'conv-segment' }]
       },
-
-      // ----- Smart Insight alerts (opened via card click) -----
       'alert-block-spike': {
-        title: '⚡ Critical: flash_deal_v1 block rate spike',
-        narrative: 'Block rate of <b>4.2%</b> vs. 90-day baseline of <b>1.75%</b>. This is <b>2.4× normal</b>, detected 3 hours ago. Confidence 94%. If next send exceeds 4%, Meta will auto-pause the template.',
-        viz: { type: 'bars', title: 'Block rate trend (last 5 sends)', data: [
-          { label: 'Send 1 (Oct 2)',  pct: 35, color: 'var(--mc-success)', value: '1.4%' },
-          { label: 'Send 2 (Oct 5)',  pct: 42, color: 'var(--mc-success)', value: '1.7%' },
-          { label: 'Send 3 (Oct 9)',  pct: 55, color: 'var(--mc-warning)', value: '2.2%' },
+        title: '⚡ flash_deal_v1 block rate spike',
+        narrative: 'Block rate <b>4.2%</b> vs. baseline <b>1.75%</b>. Detected 3 hours ago. Confidence 94%. If next send exceeds 4%, Meta will auto-pause the template.',
+        viz: { type: 'bars', title: 'Block rate — last 5 sends', data: [
+          { label: 'Send 1 (Oct 2)', pct: 35, color: 'var(--mc-success)', value: '1.4%' },
+          { label: 'Send 2 (Oct 5)', pct: 42, color: 'var(--mc-success)', value: '1.7%' },
+          { label: 'Send 3 (Oct 9)', pct: 55, color: 'var(--mc-warning)', value: '2.2%' },
           { label: 'Send 4 (Oct 12)', pct: 80, color: 'var(--mc-warning)', value: '3.2%' },
           { label: 'Send 5 (Oct 14)', pct: 100, color: 'var(--mc-danger)', value: '4.2%' }
         ]},
         actions: [
           { label: 'Pause template', primary: true },
-          { label: 'View details' }
+          { label: 'Draft replacement' }
         ],
         followups: [
           { label: 'Why is it rising?', chip: 'click-template' },
-          { label: 'Draft replacement template', chip: 'health-template' },
-          { label: 'Similar issues elsewhere?', chip: 'intel-anomalies' }
+          { label: 'Similar issues elsewhere?', chip: 'health-template' }
         ]
       },
       'alert-indo-read': {
         title: '⚠ Indonesia read rate drop',
-        narrative: 'Read rate <b>69.8%</b> vs. expected 78%. Sample: 2,108 contacts. Analysis shows sends arrived at <b>2am local time</b>. Shifting to 9am local based on 8 weeks of open-velocity data should recover <b>~4pp</b>.',
-        viz: { type: 'bars', title: 'Read rate by local hour (Indonesia)', data: [
-          { label: '6–9am',   pct: 100, color: 'var(--mc-success)',      value: '84%' },
-          { label: '9am–12pm', pct: 92,  color: 'var(--mc-chart-blue)',   value: '78%' },
-          { label: '12–6pm',  pct: 84,  color: 'var(--mc-chart-purple)', value: '71%' },
-          { label: '6pm–12am', pct: 72,  color: 'var(--mc-warning)',      value: '61%' },
-          { label: '12–6am',  pct: 50,  color: 'var(--mc-danger)',       value: '42%' }
+        narrative: 'Read rate <b>69.8%</b> vs. expected 78%. Sends landing at 2am local. Shifting to 9am local based on 8 weeks of data. Expected: <b>+4.2pp</b> recovery.',
+        viz: { type: 'bars', title: 'Read rate by local hour', data: [
+          { label: '6–9am', pct: 100, color: 'var(--mc-success)', value: '84%' },
+          { label: '9–12pm', pct: 92, color: 'var(--mc-chart-blue)', value: '78%' },
+          { label: '12–6pm', pct: 84, color: 'var(--mc-chart-purple)', value: '71%' },
+          { label: '6pm–12am', pct: 72, color: 'var(--mc-warning)', value: '61%' },
+          { label: '12–6am', pct: 50, color: 'var(--mc-danger)', value: '42%' }
         ]},
         actions: [
-          { label: 'Apply recommended send time', primary: true },
+          { label: 'Apply send-time fix', primary: true },
           { label: 'View data' }
         ],
-        followups: [
-          { label: 'Send time recommendations globally', chip: 'intel-sendtime' },
-          { label: 'Funnel by country', chip: 'funnel-country' }
-        ]
+        followups: [{ label: 'Send time recommendations globally', chip: 'health-template' }]
       },
       'alert-outperform': {
-        title: '✓ Conversion pacing +22% vs. last 4',
-        narrative: '<b>1,718 conversions at 72hr</b> vs. <b>1,212 avg</b> across the last 4 campaigns. On pace for a <b>22% campaign lift</b>. The driver is segment mix (48% VIP+Engaged) and strong hero-image load time.',
+        title: '✓ Conversion pacing +22%',
+        narrative: '<b>1,718 conversions at 72hr</b> vs. <b>1,212 avg</b> across the last 4 campaigns. On pace for a 22% lift. Driver: segment mix + hero-image load time.',
         viz: { type: 'bars', title: 'Conversions at 72hr mark', data: [
-          { label: 'This (Fall Edit)',   pct: 100, color: 'var(--mc-success)',      value: '1,718' },
-          { label: 'Autumn Edit',        pct: 78,  color: 'var(--mc-chart-blue)',   value: '1,342' },
-          { label: 'Summer Clearance',   pct: 66,  color: 'var(--mc-chart-purple)', value: '1,138' },
-          { label: 'July 4th Sale',      pct: 70,  color: 'var(--mc-chart-teal)',   value: '1,210' },
-          { label: 'Spring Refresh',     pct: 66,  color: 'var(--mc-chart-pink)',   value: '1,158' }
+          { label: 'Fall Edit (now)', pct: 100, color: 'var(--mc-success)', value: '1,718' },
+          { label: 'Autumn Edit', pct: 78, color: 'var(--mc-chart-blue)', value: '1,342' },
+          { label: 'Summer Clearance', pct: 66, color: 'var(--mc-chart-purple)', value: '1,138' },
+          { label: 'July 4th Sale', pct: 70, color: 'var(--mc-chart-teal)', value: '1,210' },
+          { label: 'Spring Refresh', pct: 66, color: 'var(--mc-chart-pink)', value: '1,158' }
         ]},
         actions: [
           { label: 'Draft exec update', primary: true },
           { label: 'Schedule review' }
         ],
-        followups: [
-          { label: 'What patterns should we repeat?', chip: 'funnel-compare' },
-          { label: 'Revenue breakdown', chip: 'rev-source' }
-        ]
+        followups: [{ label: 'What patterns to repeat?', chip: 'funnel-compare' }]
       },
-
-      // ----- Section exploration chips -----
       'delivery-bounce': {
         title: 'Bounce reasons',
-        narrative: '<b>373 bounces (3.0%)</b>. Invalid numbers dominate at 45.6% — slightly above the 1% Meta threshold. Recommend scrubbing list before next send to reduce hard-bounce rate.',
+        narrative: '<b>373 bounces (3.0%)</b>. Invalid numbers dominate at 45.6% — above the 1% Meta threshold. Scrub list before next send.',
         viz: { type: 'bars', title: 'Bounces by reason', data: [
-          { label: 'Invalid number',    pct: 100, color: 'var(--mc-chart-blue)',   value: '170 · 45.6%' },
-          { label: 'Not on WhatsApp',   pct: 58,  color: 'var(--mc-chart-purple)', value: '98 · 26.3%' },
-          { label: 'Recipient blocked', pct: 30,  color: 'var(--mc-chart-pink)',   value: '52 · 13.9%' },
-          { label: 'Template rejected', pct: 18,  color: 'var(--mc-warning)',      value: '30 · 8.0%' },
-          { label: 'Rate limited',      pct: 11,  color: 'var(--mc-chart-teal)',   value: '18 · 4.8%' }
+          { label: 'Invalid number', pct: 100, color: 'var(--mc-chart-blue)', value: '170 · 45.6%' },
+          { label: 'Not on WhatsApp', pct: 58, color: 'var(--mc-chart-purple)', value: '98 · 26.3%' },
+          { label: 'Recipient blocked', pct: 30, color: 'var(--mc-chart-pink)', value: '52 · 13.9%' },
+          { label: 'Template rejected', pct: 18, color: 'var(--mc-warning)', value: '30 · 8.0%' },
+          { label: 'Rate limited', pct: 11, color: 'var(--mc-chart-teal)', value: '18 · 4.8%' }
         ]},
         actions: [{ label: 'Scrub list', primary: true }],
-        followups: [
-          { label: 'Compare bounce trend', chip: 'funnel-compare' },
-          { label: 'Which templates were rejected?', chip: 'health-template' }
-        ]
+        followups: [{ label: 'Compare bounce trend', chip: 'funnel-compare' }]
       },
-      'delivery-latency': {
-        title: 'Delivery latency distribution',
-        narrative: 'Median <b>1.2s</b>, p95 <b>4.8s</b>. No regressions vs. last week. Indonesia has highest latency (p95 6.1s) due to Meta\'s regional pipeline, not our infrastructure.',
-        viz: { type: 'metric-grid', data: [
-          { label: 'p50', value: '1.2s', sub: 'stable' },
-          { label: 'p75', value: '2.1s', sub: 'stable' },
-          { label: 'p95', value: '4.8s', sub: '▲ 0.3s' },
-          { label: 'p99', value: '11.2s', sub: 'long-tail' }
-        ]},
-        followups: [
-          { label: 'Latency by country', chip: 'funnel-country' },
-          { label: 'Send time impact', chip: 'intel-sendtime' }
-        ]
-      },
-      'delivery-scrub': {
-        title: '⚡ Scrub inactive list',
-        narrative: 'Identified <b>842 contacts</b> with 90+ days of no engagement. Scrubbing would reduce send spend by <b>$48/campaign</b> and improve delivery rate by ~0.4pp. These contacts have 4.1% block rate — 3× higher than active.',
-        viz: { type: 'metric-grid', data: [
-          { label: 'Contacts to scrub', value: '842', sub: 'last engaged 90+d ago' },
-          { label: 'Spend saved',       value: '$48/mo', sub: 'WhatsApp fees' },
-          { label: 'Delivery lift',     value: '+0.4pp', sub: 'estimated' },
-          { label: 'Revenue at risk',   value: '$12/mo', sub: 'historical contribution' }
-        ]},
-        actions: [
-          { label: 'Scrub 842 contacts', primary: true },
-          { label: 'Move to win-back flow' }
-        ],
-        followups: [
-          { label: 'Preview contact list', chip: 'intel-churn' },
-          { label: 'Expand scrub criteria', chip: 'cost-save' }
-        ]
-      },
-      'eng-replies': {
-        title: 'Reply sentiment breakdown',
-        narrative: '<b>1,002 replies (8.3%)</b>. Sentiment is <b>67% positive</b> — above baseline. 42% of replies are product questions — high commercial intent. Recommend routing these to your support team for conversion.',
-        viz: { type: 'bars', title: 'Reply intent', data: [
-          { label: 'Product question',    pct: 100, color: 'var(--mc-chart-blue)',   value: '421 · 42%' },
-          { label: 'Positive affirmation', pct: 60,  color: 'var(--mc-success)',     value: '250 · 25%' },
-          { label: 'Shipping/order',      pct: 36,  color: 'var(--mc-chart-teal)',   value: '150 · 15%' },
-          { label: 'Unsubscribe request', pct: 22,  color: 'var(--mc-warning)',      value: '90 · 9%' },
-          { label: 'Complaint',           pct: 15,  color: 'var(--mc-danger)',       value: '60 · 6%' }
-        ]},
-        actions: [{ label: 'Route to support team', primary: true }],
-        followups: [
-          { label: 'Top complaint themes', chip: 'eng-replies' },
-          { label: 'Conversion from repliers', chip: 'conv-segment' }
-        ]
-      },
-      'eng-hourly': {
-        title: 'Reads by hour (first 24h)',
-        narrative: 'Peak read velocity at <b>+3hr</b> (send at 9:30am → peak at 12:30pm, lunch hour). <b>92% of reads happen within 12hr</b>. Long tail extends through the next morning.',
-        viz: { type: 'bars', title: 'Reads cumulative by hour', data: [
-          { label: '+0–3hr',    pct: 100, color: 'var(--mc-wa-green)',    value: '5,480 · 56%' },
-          { label: '+3–6hr',    pct: 60,  color: 'var(--mc-chart-blue)',  value: '2,274 · 23%' },
-          { label: '+6–12hr',   pct: 40,  color: 'var(--mc-chart-purple)', value: '1,380 · 14%' },
-          { label: '+12–24hr',  pct: 20,  color: 'var(--mc-chart-teal)',  value: '649 · 7%' }
-        ]},
-        followups: [
-          { label: 'Optimal send time', chip: 'intel-sendtime' },
-          { label: 'Read by country', chip: 'funnel-country' }
-        ]
-      },
-      'eng-button': {
-        title: 'Button / interactive element CTR',
-        narrative: 'Primary CTA <b>"Shop now"</b> drives <b>60% of clicks</b>. List items tail off quickly — users tap the first 2 categories and rarely scroll. Consider shortening lists to 2–3 items.',
-        viz: { type: 'bars', title: 'Interactive elements — clicks', data: [
-          { label: 'Button: Shop now',     pct: 100, color: 'var(--mc-chart-blue)',   value: '1,880 · 60%' },
-          { label: 'Button: See the edit', pct: 40,  color: 'var(--mc-chart-purple)', value: '752 · 24%' },
-          { label: 'List: Living',         pct: 15,  color: 'var(--mc-chart-pink)',   value: '282 · 9%' },
-          { label: 'List: Bedroom',        pct: 8,   color: 'var(--mc-chart-teal)',   value: '157 · 5%' },
-          { label: 'URL: Footer',          pct: 4,   color: '#999',                   value: '66 · 2%' }
-        ]},
-        followups: [
-          { label: 'Test button-only version', chip: 'click-template' },
-          { label: 'CTR by format', chip: 'funnel-drop' }
-        ]
-      },
-      'conv-attribution': {
-        title: 'Attribution window impact',
-        narrative: '<b>7-day window</b> captures the conversion sweet spot: 1,718 orders ($48.2K). Narrowing to 1-day misses 31% of revenue. Extending to 30-day adds 6% more but introduces noise from other channels.',
-        viz: { type: 'bars', title: 'Orders by window', data: [
-          { label: '1 day',  pct: 69,  color: 'var(--mc-chart-teal)',   value: '1,185 · $33K' },
-          { label: '7 days', pct: 100, color: 'var(--mc-success)',      value: '1,718 · $48K' },
-          { label: '14 days', pct: 104, color: 'var(--mc-chart-blue)',  value: '1,786 · $51K' },
-          { label: '30 days', pct: 106, color: 'var(--mc-chart-purple)', value: '1,822 · $51.2K' }
-        ]},
-        followups: [
-          { label: 'Which orders fall in days 8-30?', chip: 'rev-source' },
-          { label: 'Compare to email', chip: 'funnel-compare' }
-        ]
-      },
-      'conv-products': {
-        title: 'Top products driving revenue',
-        narrative: '<b>5 products drive 72% of revenue</b>. Linen throw pillow leads at $8.2K from 287 orders (AOV $28.57). The long tail contributes $13.4K — diverse catalog works.',
-        viz: { type: 'bars', title: 'Revenue by product', data: [
-          { label: 'Linen throw pillow',     pct: 100, color: 'var(--mc-chart-blue)',   value: '$8,200' },
-          { label: 'Velvet armchair',        pct: 87,  color: 'var(--mc-chart-purple)', value: '$7,140' },
-          { label: 'Brass floor lamp',       pct: 80,  color: 'var(--mc-chart-pink)',   value: '$6,560' },
-          { label: 'Wool throw blanket',     pct: 68,  color: 'var(--mc-success)',      value: '$5,590' },
-          { label: 'Ceramic vase set',       pct: 65,  color: 'var(--mc-chart-teal)',   value: '$5,300' }
-        ]},
-        followups: [
-          { label: 'Revenue by segment', chip: 'conv-segment' },
-          { label: 'AOV trends', chip: 'rev-source' }
-        ]
-      },
-      'health-template': {
-        title: 'Template quality scores',
-        narrative: '<b>5 active templates</b>. <b>cart_abandon_v2</b> trending toward Low — draft a replacement now. Others are healthy.',
-        viz: { type: 'bars', title: 'Block rate (7-day, lower is better)', data: [
-          { label: 'cart_abandon_v2',    pct: 100, color: 'var(--mc-danger)',       value: '4.2% — Low ⚠' },
-          { label: 'flash_deal_v1',     pct: 43,  color: 'var(--mc-warning)',      value: '1.8% — Medium' },
-          { label: 'fall_edit_v2',      pct: 8,   color: 'var(--mc-success)',      value: '0.34% — High' },
-          { label: 'shipping_update_v3', pct: 2,   color: 'var(--mc-success)',      value: '0.08% — High' },
-          { label: 'otp_v1',            pct: 1,   color: 'var(--mc-success)',      value: '0.01% — High' }
-        ]},
-        actions: [
-          { label: 'Draft replacement for cart_abandon_v2', primary: true }
-        ],
-        followups: [
-          { label: 'Why is cart_abandon_v2 failing?', chip: 'alert-block-spike' },
-          { label: 'Template approval queue', chip: 'health-limit' }
-        ]
-      },
-      'health-limit': {
-        title: 'Can we send more?',
-        narrative: 'Current Meta messaging limit is <b>Tier 3 — 100K unique users / 24h</b>. You\'re eligible for <b>Tier 4 (unlimited)</b> — needs 30 days of high-quality sends. You\'re 11 days in; 19 days to go.',
-        viz: { type: 'metric-grid', data: [
-          { label: 'Current limit',   value: '100K / 24h', sub: 'Tier 3' },
-          { label: 'Next tier',       value: 'Unlimited',  sub: 'Tier 4' },
-          { label: 'Days qualified',  value: '11 / 30',    sub: '19 remaining' },
-          { label: 'Quality rating',  value: 'High',       sub: 'on track' }
-        ]},
-        followups: [
-          { label: 'What could block upgrade?', chip: 'alert-block-spike' },
-          { label: 'Phone number quality', chip: 'health-blocks' }
-        ]
-      },
-      'health-blocks': {
-        title: 'Recent blocks',
-        narrative: '<b>41 recipient blocks</b> in the last 7 days (0.34%, healthy). Concentrated on <b>flash_deal_v1</b> (52% of blocks) — consistent with its quality trend.',
-        viz: { type: 'bars', title: 'Blocks by template', data: [
-          { label: 'flash_deal_v1',    pct: 100, color: 'var(--mc-danger)',       value: '21 · 52%' },
-          { label: 'cart_abandon_v2',  pct: 48,  color: 'var(--mc-warning)',      value: '10 · 24%' },
-          { label: 'fall_edit_v2',     pct: 29,  color: 'var(--mc-chart-blue)',   value: '6 · 15%' },
-          { label: 'Other',            pct: 19,  color: '#999',                   value: '4 · 10%' }
-        ]},
-        followups: [
-          { label: 'Deep dive on flash_deal_v1', chip: 'alert-block-spike' },
-          { label: 'Fatigued contact cohort', chip: 'intel-anomalies' }
-        ]
-      },
-      'cost-wasted': {
-        title: 'What\'s wasted spend?',
-        narrative: 'Wasted spend = <b>money spent on contacts who didn\'t read</b>. This campaign: <b>$1,142 (20%)</b>. Largest chunk is At-risk segment ($420) — 90+ days of no opens. This is an industry-first metric.',
-        viz: { type: 'bars', title: 'Wasted spend by segment', data: [
-          { label: 'At-risk (90d)',     pct: 100, color: 'var(--mc-danger)',      value: '$420' },
-          { label: 'New subscribers',   pct: 75,  color: 'var(--mc-warning)',     value: '$315' },
-          { label: 'Reactivation',      pct: 52,  color: 'var(--mc-chart-purple)', value: '$220' },
-          { label: 'Engaged (minimal)', pct: 36,  color: 'var(--mc-chart-blue)',  value: '$152' },
-          { label: 'VIP (minimal)',     pct: 8,   color: 'var(--mc-success)',      value: '$35' }
-        ]},
-        actions: [{ label: 'Create save-flow', primary: true }],
-        followups: [
-          { label: 'Scrub inactive contacts', chip: 'delivery-scrub' },
-          { label: 'Who to keep vs. drop?', chip: 'intel-churn' }
-        ]
-      },
-      'cost-template': {
-        title: 'Spend by template',
-        narrative: 'Total <b>$5,740</b>. <b>fall_edit_v2</b> is 38% of spend and drives 58% of revenue. <b>cart_abandon_v2</b> is 18% of spend for 9% of revenue — reconsider priority.',
-        viz: { type: 'bars', title: 'Spend vs. revenue contribution', data: [
-          { label: 'fall_edit_v2',      pct: 100, color: 'var(--mc-chart-blue)',   value: '$2,182 · 58% rev' },
-          { label: 'flash_deal_v1',     pct: 68,  color: 'var(--mc-warning)',      value: '$1,491 · 22% rev' },
-          { label: 'cart_abandon_v2',   pct: 47,  color: 'var(--mc-danger)',       value: '$1,034 · 9% rev' },
-          { label: 'shipping_update_v3', pct: 31,  color: 'var(--mc-chart-teal)',   value: '$688 · 8% rev' },
-          { label: 'otp_v1',            pct: 16,  color: '#999',                   value: '$345 · 3% rev' }
-        ]},
-        followups: [
-          { label: 'Efficiency by template', chip: 'rows-efficiency' },
-          { label: 'Pause cart_abandon?', chip: 'health-template' }
-        ]
-      },
-      'cost-save': {
-        title: '⚡ Where can we save?',
-        narrative: 'Three actions would save <b>~$960/mo</b> without meaningfully hurting revenue: (1) Scrub 842 inactive contacts, (2) Cut At-risk frequency by 50%, (3) Move fatigued cohort (6+ msgs/wk) to low-frequency segment.',
+      'save-money': {
+        title: 'Where can we save?',
+        narrative: 'Three actions would save <b>~$960/mo</b>: (1) Scrub 842 inactive contacts, (2) Cut At-risk frequency 50%, (3) Move fatigued cohort to low-freq. Revenue risk just <b>$42/mo</b>.',
         viz: { type: 'metric-grid', data: [
           { label: 'Total savings', value: '$960/mo', sub: '17% of spend' },
-          { label: 'Revenue risk',  value: '-$42/mo', sub: '4% of savings' },
-          { label: 'Net benefit',   value: '$918/mo', sub: '$11K/yr' },
-          { label: 'Effort',        value: 'Low',     sub: '3 one-click actions' }
+          { label: 'Revenue risk', value: '$42/mo', sub: '4% of savings' },
+          { label: 'Net benefit', value: '$918/mo', sub: '$11K/yr' },
+          { label: 'Effort', value: 'Low', sub: '3 one-click' }
         ]},
         actions: [
-          { label: 'Apply all 3 optimizations', primary: true },
+          { label: 'Apply all 3', primary: true },
           { label: 'Review one-by-one' }
         ],
         followups: [
-          { label: 'Scrub inactive (842)', chip: 'delivery-scrub' },
-          { label: 'Cut At-risk frequency', chip: 'conv-segment' }
+          { label: 'Scrub inactive', chip: 'delivery-bounce' },
+          { label: 'Fatigue cohort', chip: 'unsub-cohort' }
         ]
       },
-      'intel-anomalies': {
-        title: 'Active anomalies',
-        narrative: '<b>3 anomalies fired this period</b>. One critical (flash_deal block spike), one high-impact (Indonesia read drop), one opportunity (conversion pacing +22%).',
-        viz: { type: 'bars', title: 'Anomalies by severity', data: [
-          { label: 'Critical (Tier 1)', pct: 33, color: 'var(--mc-danger)',  value: '1' },
-          { label: 'High-impact (T2)',  pct: 33, color: 'var(--mc-warning)', value: '1' },
-          { label: 'Opportunity',       pct: 33, color: 'var(--mc-success)', value: '1' }
-        ]},
-        followups: [
-          { label: 'Block spike detail', chip: 'alert-block-spike' },
-          { label: 'Indonesia read drop', chip: 'alert-indo-read' },
-          { label: 'Conversion outperformance', chip: 'alert-outperform' }
-        ]
-      },
-      'intel-churn': {
+      'churn-risk': {
         title: 'Churn risk contacts',
-        narrative: '<b>1,842 contacts</b> predicted to unsubscribe in the next 30 days. Revenue impact <b>-$3,840/mo</b> if we lose them. <b>612 are High risk</b> — warrant a save-flow intervention within 7 days.',
+        narrative: '<b>1,842 contacts</b> predicted to unsubscribe in next 30 days. <b>612 High risk</b> — act within 7 days. Revenue risk <b>$3,840/mo</b>.',
         viz: { type: 'metric-grid', data: [
-          { label: 'Total at risk', value: '1,842', sub: 'next 30 days' },
-          { label: 'High risk',     value: '612',   sub: 'act within 7d' },
-          { label: 'Revenue risk',  value: '$3,840/mo', sub: 'historical' },
-          { label: 'Save-flow CVR', value: '23%',   sub: 'last 90d avg' }
+          { label: 'At risk', value: '1,842', sub: 'next 30d' },
+          { label: 'High risk', value: '612', sub: 'act ≤7d' },
+          { label: 'Rev risk', value: '$3,840/mo', sub: 'historical' },
+          { label: 'Save-flow CVR', value: '23%', sub: 'last 90d' }
         ]},
         actions: [
           { label: 'Launch save-flow', primary: true },
           { label: 'Export list' }
         ],
-        followups: [
-          { label: 'Save-flow template', chip: 'health-template' },
-          { label: 'Fatigue cohort overlap', chip: 'unsub-cohort' }
-        ]
+        followups: [{ label: 'Fatigue overlap', chip: 'unsub-cohort' }]
       },
-      'intel-sendtime': {
-        title: 'Optimal send time',
-        narrative: 'For <b>Engaged segment</b>, optimal send shifted from Tue 10am to <b>Thu 9:15am local</b>. Based on 8 weeks of open-velocity data. Expected lift: <b>+4.2pp read rate</b>.',
-        viz: { type: 'bars', title: 'Read rate by send day/time (Engaged)', data: [
-          { label: 'Thu 9:15am', pct: 100, color: 'var(--mc-success)',      value: '82.1%' },
-          { label: 'Tue 10am',   pct: 94,  color: 'var(--mc-chart-blue)',   value: '77.9%' },
-          { label: 'Wed 11am',   pct: 89,  color: 'var(--mc-chart-purple)', value: '74.2%' },
-          { label: 'Fri 2pm',    pct: 72,  color: 'var(--mc-chart-teal)',   value: '61.8%' }
+      'health-template': {
+        title: 'Template quality scores',
+        narrative: '5 active templates. <b>cart_abandon_v2</b> trending toward Low — draft a replacement now.',
+        viz: { type: 'bars', title: 'Block rate (7d, lower is better)', data: [
+          { label: 'cart_abandon_v2', pct: 100, color: 'var(--mc-danger)', value: '4.2% — Low' },
+          { label: 'flash_deal_v1', pct: 43, color: 'var(--mc-warning)', value: '1.8% — Medium' },
+          { label: 'fall_edit_v2', pct: 8, color: 'var(--mc-success)', value: '0.34% — High' },
+          { label: 'shipping_update_v3', pct: 2, color: 'var(--mc-success)', value: '0.08% — High' },
+          { label: 'otp_v1', pct: 1, color: 'var(--mc-success)', value: '0.01% — High' }
         ]},
-        actions: [
-          { label: 'Apply to next campaign', primary: true },
-          { label: 'Show other segments' }
-        ],
-        followups: [
-          { label: 'Send time by country', chip: 'funnel-country' },
-          { label: 'Reads by hour detail', chip: 'eng-hourly' }
-        ]
+        actions: [{ label: 'Draft replacement', primary: true }]
       }
     };
 
-    // ===================== Rail control =====================
     const rail = document.getElementById('rail');
     const backdrop = document.getElementById('rail-backdrop');
     const railTitleEl = document.getElementById('rail-title');
@@ -1424,13 +1505,11 @@
     const railClose = document.getElementById('rail-close');
     const askInput = document.getElementById('ask-input');
 
-    const railStack = [];
-
-    function openRail(chipId, meta = 'Generated from current filters') {
+    function openRail(chipId) {
       const entry = CHIPS[chipId];
       if (!entry) return;
       railTitleEl.innerHTML = entry.title;
-      railMetaEl.textContent = meta;
+      railMetaEl.textContent = 'Generated from current filters';
       railBody.innerHTML = renderRailContent(entry);
       rail.classList.add('open');
       backdrop.classList.add('open');
@@ -1438,46 +1517,30 @@
       askInput.value = '';
       wireRailEvents();
     }
-
     function closeRail() {
       rail.classList.remove('open');
       backdrop.classList.remove('open');
       rail.setAttribute('aria-hidden', 'true');
-      railStack.length = 0;
     }
-
     function renderRailContent(entry) {
-      let html = '';
-      html += `<div class="rail-narrative"><span class="ai-tag">✦ AI</span>${entry.narrative}</div>`;
-
+      let html = `<div class="rail-narrative"><span class="ai-tag">✦ AI</span>${entry.narrative}</div>`;
       if (entry.viz) {
-        html += `<div class="rail-viz"><div class="rail-viz-title">${entry.viz.title || 'Visualization'}</div>`;
+        html += `<div class="rail-viz"><div class="rail-viz-title">${entry.viz.title || 'Chart'}</div>`;
         if (entry.viz.type === 'bars') {
           html += `<div class="rviz-bars">`;
           entry.viz.data.forEach(d => {
-            html += `
-              <div class="rviz-bar-row">
-                <div>${d.label}</div>
-                <div class="rviz-track"><div class="rviz-fill" style="width:${d.pct}%; background:${d.color};"></div></div>
-                <div class="rviz-value">${d.value}</div>
-              </div>`;
+            html += `<div class="rviz-bar-row"><div>${d.label}</div><div class="rviz-track"><div class="rviz-fill" style="width:${d.pct}%; background:${d.color};"></div></div><div class="rviz-value">${d.value}</div></div>`;
           });
           html += `</div>`;
         } else if (entry.viz.type === 'metric-grid') {
           html += `<div class="rviz-metric-grid">`;
           entry.viz.data.forEach(m => {
-            html += `
-              <div class="rviz-metric">
-                <div class="rviz-metric-label">${m.label}</div>
-                <div class="rviz-metric-value">${m.value}</div>
-                <div class="rviz-metric-sub">${m.sub || ''}</div>
-              </div>`;
+            html += `<div class="rviz-metric"><div class="rviz-metric-label">${m.label}</div><div class="rviz-metric-value">${m.value}</div><div class="rviz-metric-sub">${m.sub || ''}</div></div>`;
           });
           html += `</div>`;
         }
         html += `</div>`;
       }
-
       if (entry.actions && entry.actions.length) {
         html += `<div class="rail-actions">`;
         entry.actions.forEach(a => {
@@ -1485,58 +1548,40 @@
         });
         html += `</div>`;
       }
-
       if (entry.followups && entry.followups.length) {
-        html += `<div class="rail-followups-label">Follow-up questions</div>`;
-        html += `<div class="rail-followups">`;
+        html += `<div class="rail-followups-label">Follow-up questions</div><div class="rail-followups">`;
         entry.followups.forEach(f => {
           html += `<button class="followup-chip" data-next="${f.chip}">${f.label}</button>`;
         });
         html += `</div>`;
       }
-
       return html;
     }
-
     function wireRailEvents() {
       railBody.querySelectorAll('.followup-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const next = btn.dataset.next;
-          if (CHIPS[next]) openRail(next);
-        });
+        btn.addEventListener('click', () => { const next = btn.dataset.next; if (CHIPS[next]) openRail(next); });
       });
     }
-
-    // All chip triggers
     document.addEventListener('click', (e) => {
-      const chipEl = e.target.closest('[data-chip]');
-      if (chipEl) {
-        const id = chipEl.dataset.chip;
-        if (CHIPS[id]) openRail(id);
-      }
+      const el = e.target.closest('[data-chip]');
+      if (el && CHIPS[el.dataset.chip]) openRail(el.dataset.chip);
     });
-
     railClose.addEventListener('click', closeRail);
     backdrop.addEventListener('click', closeRail);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeRail();
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRail(); });
 
-    // Fake ask-input — show a friendly reply
     askInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && askInput.value.trim()) {
         const q = askInput.value.trim();
         railTitleEl.textContent = q;
         railMetaEl.textContent = 'Ad-hoc query';
         railBody.innerHTML = `
-          <div class="rail-narrative"><span class="ai-tag">✦ AI</span>
-            That\'s a great follow-up. In the live product, this would run a fresh query against the campaign data and return a narrative + visualization. For this prototype, tap any of the pre-built chips to see sample responses.
-          </div>
-          <div class="rail-followups-label">Try one of these instead</div>
+          <div class="rail-narrative"><span class="ai-tag">✦ AI</span>In the live product, this would run a fresh query. For this prototype, tap one of the pre-built chips to see sample responses.</div>
+          <div class="rail-followups-label">Try one of these</div>
           <div class="rail-followups">
             <button class="followup-chip" data-next="read-why">Why did Read Rate lift?</button>
-            <button class="followup-chip" data-next="cost-save">Where can we save money?</button>
-            <button class="followup-chip" data-next="intel-churn">Who is at churn risk?</button>
+            <button class="followup-chip" data-next="save-money">Where can we save?</button>
+            <button class="followup-chip" data-next="churn-risk">Who is at churn risk?</button>
           </div>`;
         askInput.value = '';
         wireRailEvents();
