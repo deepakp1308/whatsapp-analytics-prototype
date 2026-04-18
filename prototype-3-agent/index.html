@@ -1,4 +1,1074 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><title>Full Agent — Coming soon</title>
-<style>body{font-family:-apple-system,sans-serif;background:#F7F8FA;color:#241C15;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}.box{text-align:center;max-width:480px;padding:48px}h1{font-size:32px;margin-bottom:12px}p{color:#6A737C;margin-bottom:24px}.tag{display:inline-block;padding:4px 12px;background:linear-gradient(90deg,rgba(37,211,102,0.15),rgba(91,158,255,0.15));color:#13823C;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:16px}a{color:#007C89;text-decoration:none;font-weight:600}</style>
-</head><body><div class="box"><div class="tag">PROTOTYPE 03 / FULL AGENT</div><h1>Coming after ②</h1><p>This prototype is third in the build queue. It will feature a must-have snapshot on top and a full-width conversational pane with a proactive briefing on load.</p><a href="../">← Back to all prototypes</a></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Analytics — Full Agent | Mailchimp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* ========================= Tokens ========================= */
+    :root {
+      --mc-yellow: #FFE01B;
+      --mc-teal: #007C89;
+      --mc-teal-hover: #005a64;
+      --mc-text: #241C15;
+      --mc-text-secondary: #6A737C;
+      --mc-text-tertiary: #9AA0A6;
+      --mc-border: #E8EAED;
+      --mc-border-strong: #D1D5DB;
+      --mc-bg: #F7F8FA;
+      --mc-hover: #F0F2F5;
+
+      --mc-success: #1AAB68;
+      --mc-success-soft: #D1E9CE;
+      --mc-success-text: #007A3D;
+      --mc-danger: #D13438;
+      --mc-danger-soft: #FADCD4;
+      --mc-danger-text: #C83B27;
+      --mc-warning: #F57C00;
+      --mc-warning-soft: #FFE7C2;
+      --mc-warning-text: #8A4B00;
+
+      --mc-wa-green: #25D366;
+      --agent-blue: #5B9EFF;
+      --sparkle: #8B5CF6;
+      --sparkle-soft: rgba(212,179,255,0.18);
+      --sparkle-border: rgba(139,92,246,0.3);
+
+      --chart-blue: #0070D2;
+      --chart-purple: #A78BFA;
+      --chart-pink: #EC4899;
+      --chart-teal: #00B2A9;
+
+      --mc-font: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mc-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --mc-mono: 'SF Mono', Menlo, Monaco, Consolas, 'Courier New', monospace;
+      --mc-radius: 8px;
+      --mc-radius-lg: 12px;
+      --mc-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.03);
+      --mc-shadow-lg: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--mc-font);
+      background: var(--mc-bg);
+      color: var(--mc-text);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      height: 100vh; overflow: hidden;
+    }
+
+    .brand-bar {
+      height: 4px; background: var(--mc-yellow);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    .app { display: flex; height: calc(100vh - 4px); }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      width: 240px;
+      background: #fff;
+      border-right: 1px solid var(--mc-border);
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .logo-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px 16px; }
+    .freddie { width: 32px; height: 32px; background: var(--mc-text); border-radius: 50%; position: relative; }
+    .freddie::before { content: ''; position: absolute; width: 18px; height: 18px; background: var(--mc-yellow); border-radius: 50%; top: 7px; left: 7px; }
+    .create-btn {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%; padding: 10px 14px;
+      background: #fff; color: var(--mc-text);
+      border: 1px solid var(--mc-border-strong);
+      border-radius: 999px;
+      font-family: var(--mc-font); font-size: 14px; font-weight: 500;
+      cursor: pointer; margin-bottom: 16px;
+    }
+    .create-btn svg { width: 16px; height: 16px; }
+    .nav { list-style: none; }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 12px; margin: 1px 0;
+      border-radius: 6px;
+      color: var(--mc-text); cursor: pointer;
+      font-size: 14px; font-weight: 500;
+      text-decoration: none;
+    }
+    .nav-item:hover { background: var(--mc-hover); }
+    .nav-item.active { background: var(--mc-text); color: #fff; }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-sub { padding-left: 42px; list-style: none; }
+    .nav-sub .nav-item { padding: 6px 12px; font-size: 13px; font-weight: 400; color: var(--mc-text-secondary); }
+    .nav-sub .nav-item.active { background: transparent; color: var(--mc-teal); font-weight: 600; }
+
+    /* ---------- Main (two-zone) ---------- */
+    .main {
+      flex: 1; display: flex; flex-direction: column;
+      min-width: 0;
+      position: relative;
+    }
+    /* Ambient background gradient */
+    .main::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(37,211,102,0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 100%, rgba(91,158,255,0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(139,92,246,0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .topbar {
+      display: flex; align-items: center; gap: 16px;
+      padding: 10px 24px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--mc-border);
+      z-index: 10; position: relative;
+    }
+    .topbar .page-title {
+      font-size: 15px; font-weight: 600;
+    }
+    .topbar .mode-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px;
+      background: linear-gradient(90deg, rgba(37,211,102,0.12), rgba(91,158,255,0.12));
+      color: var(--mc-success-text);
+      border-radius: 999px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.4px; text-transform: uppercase;
+      margin-left: 8px;
+    }
+    .topbar .search {
+      flex: 1; max-width: 480px; margin-left: auto;
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px;
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius);
+      font-size: 13px; color: var(--mc-text-secondary);
+    }
+    .topbar .expert-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px;
+      background: #fff; color: var(--mc-text);
+      border: 1px solid var(--mc-border-strong);
+      border-radius: var(--mc-radius);
+      font-family: var(--mc-font); font-size: 13px; font-weight: 500;
+      cursor: pointer; position: relative;
+    }
+
+    /* ---------- Snapshot zone (top) ---------- */
+    .snapshot {
+      position: relative;
+      padding: 16px 24px;
+      z-index: 5;
+    }
+    .snapshot-card {
+      background: #fff;
+      border: 1px solid var(--mc-border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: var(--mc-shadow);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .snapshot-card::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(37,211,102,0.08) 0%, transparent 35%),
+        radial-gradient(circle at 100% 100%, rgba(91,158,255,0.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .snap-header { position: relative; }
+    .snap-title {
+      font-size: 12px; color: var(--mc-text-secondary);
+      text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;
+    }
+    .snap-campaign {
+      font-family: var(--mc-serif);
+      font-size: 28px; font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      color: var(--mc-text);
+      line-height: 1.1;
+    }
+    .snap-campaign .chevron { font-style: normal; color: var(--mc-text-tertiary); margin-left: 4px; font-size: 18px; }
+    .snap-meta { font-size: 12px; color: var(--mc-text-secondary); margin-top: 6px; }
+
+    .snap-funnel {
+      display: flex; gap: 2px; align-items: flex-end;
+      height: 52px; position: relative;
+    }
+    .snap-stage {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; position: relative;
+    }
+    .snap-stage-bar {
+      width: 100%; max-width: 38px;
+      border-radius: 4px 4px 1px 1px;
+    }
+    .snap-stage-label {
+      font-size: 9px; color: var(--mc-text-secondary);
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .snap-stage-value {
+      font-family: var(--mc-mono); font-size: 11px; font-weight: 700;
+      color: var(--mc-text);
+    }
+
+    .snap-kpis {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      position: relative;
+    }
+    .snap-kpi { padding-left: 12px; border-left: 2px solid var(--mc-border); }
+    .snap-kpi-label {
+      font-size: 10px; color: var(--mc-text-secondary);
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .snap-kpi-value {
+      font-family: var(--mc-mono); font-size: 22px; font-weight: 700;
+      letter-spacing: -0.5px; line-height: 1.1; margin-top: 2px;
+    }
+    .snap-kpi-trend {
+      font-size: 11px; font-weight: 600; margin-top: 2px;
+    }
+    .trend-up { color: var(--mc-success); }
+    .trend-down { color: var(--mc-danger); }
+
+    /* ---------- Conversation zone ---------- */
+    .conversation-zone {
+      flex: 1;
+      display: flex; flex-direction: column;
+      min-height: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .conversation {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 24px 8px;
+      scroll-behavior: smooth;
+    }
+    .conv-inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+    /* Agent message */
+    .msg-agent {
+      display: flex; gap: 12px;
+      animation: fadeIn 0.4s ease-out;
+    }
+    .agent-avatar {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--mc-wa-green) 0%, var(--agent-blue) 100%);
+      color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(91,158,255,0.25);
+    }
+    .agent-avatar.thinking {
+      animation: avatarPulse 1.4s ease-in-out infinite;
+    }
+    .msg-body {
+      flex: 1; min-width: 0;
+      background: #fff;
+      border: 1px solid var(--mc-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--mc-shadow);
+    }
+    .msg-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px; color: var(--mc-text-secondary);
+    }
+    .msg-author { font-weight: 600; color: var(--mc-text); font-size: 13px; }
+    .proactive-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px;
+      background: var(--sparkle-soft); color: var(--sparkle);
+      border-radius: 999px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .msg-content {
+      font-size: 14px; line-height: 1.6; color: var(--mc-text);
+    }
+    .msg-content b { font-weight: 700; }
+    .msg-content .serif {
+      font-family: var(--mc-serif); font-style: italic; font-size: 17px;
+      color: var(--mc-text); display: block; margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    /* User message */
+    .msg-user {
+      display: flex; justify-content: flex-end;
+      animation: fadeIn 0.3s ease-out;
+    }
+    .msg-user-bubble {
+      max-width: 74%;
+      background: rgba(91,158,255,0.1);
+      border: 1px solid rgba(91,158,255,0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--mc-text);
+    }
+
+    /* Inline insight cards (briefing) */
+    .insight-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .inline-insight {
+      display: flex; gap: 12px;
+      padding: 12px;
+      background: #fff; border: 1px solid var(--mc-border);
+      border-left: 3px solid var(--mc-warning);
+      border-radius: 10px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .inline-insight:hover {
+      border-color: var(--sparkle); box-shadow: 0 4px 12px rgba(139,92,246,0.08);
+      transform: translateY(-1px);
+    }
+    .inline-insight.critical { border-left-color: var(--mc-danger); }
+    .inline-insight.success  { border-left-color: var(--mc-success); }
+    .inline-insight-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .ins-critical { background: var(--mc-danger-soft); color: var(--mc-danger-text); }
+    .ins-warning  { background: var(--mc-warning-soft); color: var(--mc-warning-text); }
+    .ins-success  { background: var(--mc-success-soft); color: var(--mc-success-text); }
+    .inline-insight-body { flex: 1; min-width: 0; }
+    .inline-insight-title { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+    .inline-insight-text { font-size: 12px; color: var(--mc-text-secondary); }
+    .inline-insight-cta {
+      font-size: 11px; font-weight: 600; color: var(--sparkle);
+      margin-top: 4px;
+    }
+
+    /* Inline viz — bars */
+    .inline-viz {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: 8px;
+    }
+    .inline-viz-title {
+      font-size: 11px; color: var(--mc-text-secondary);
+      text-transform: uppercase; letter-spacing: 0.4px;
+      margin-bottom: 8px; font-weight: 600;
+    }
+    .iviz-bars { display: flex; flex-direction: column; gap: 5px; }
+    .iviz-bar-row {
+      display: grid; grid-template-columns: 130px 1fr 70px;
+      align-items: center; gap: 8px;
+      font-size: 12px;
+    }
+    .iviz-track { height: 14px; background: #fff; border: 1px solid var(--mc-border); border-radius: 3px; overflow: hidden; }
+    .iviz-fill { height: 100%; border-radius: 3px; }
+    .iviz-value { font-family: var(--mc-mono); font-weight: 600; text-align: right; font-size: 11px; }
+
+    /* Inline viz — metric grid */
+    .iviz-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .iviz-metric {
+      background: #fff; border: 1px solid var(--mc-border);
+      border-radius: 6px; padding: 10px;
+    }
+    .iviz-metric-label { font-size: 10px; color: var(--mc-text-secondary); text-transform: uppercase; letter-spacing: 0.3px; }
+    .iviz-metric-value { font-family: var(--mc-mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .iviz-metric-sub { font-size: 10px; color: var(--mc-text-secondary); margin-top: 2px; }
+
+    /* Quick-action chips (end of agent messages) */
+    .quick-actions {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--mc-border);
+    }
+    .qa-label {
+      font-size: 11px; color: var(--mc-text-secondary);
+      margin-right: 4px; align-self: center;
+      text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;
+    }
+    .qa-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px;
+      background: #fff; color: var(--mc-text);
+      border: 1px solid var(--mc-border-strong);
+      border-radius: 999px;
+      font-family: var(--mc-font); font-size: 12px; font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .qa-chip::before { content: '✦'; color: var(--sparkle); font-size: 11px; }
+    .qa-chip:hover {
+      border-color: var(--sparkle); color: var(--sparkle);
+      background: var(--sparkle-soft);
+      box-shadow: 0 0 0 3px var(--sparkle-soft);
+    }
+    .qa-chip.action {
+      background: var(--mc-teal); color: #fff; border-color: var(--mc-teal);
+    }
+    .qa-chip.action::before { content: '⚡'; color: #fff; }
+    .qa-chip.action:hover { background: var(--mc-teal-hover); box-shadow: 0 0 0 3px rgba(0,124,137,0.15); color: #fff; }
+
+    /* Typing indicator */
+    .typing {
+      display: inline-flex; gap: 4px; align-items: center;
+      font-size: 12px; color: var(--mc-text-secondary);
+    }
+    .typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--sparkle);
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Chat input */
+    .chat-input-zone {
+      padding: 12px 24px 20px;
+      background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.95) 30%);
+      position: relative; z-index: 10;
+    }
+    .chat-wrap { max-width: 880px; margin: 0 auto; }
+    .starter-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .starter-label {
+      font-size: 11px; color: var(--mc-text-secondary);
+      align-self: center; margin-right: 4px;
+      text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;
+    }
+    .starter-chip {
+      padding: 6px 12px;
+      background: #fff; color: var(--mc-text-secondary);
+      border: 1px solid var(--mc-border);
+      border-radius: 999px;
+      font-family: var(--mc-font); font-size: 12px; font-weight: 500;
+      cursor: pointer;
+    }
+    .starter-chip:hover { border-color: var(--sparkle); color: var(--sparkle); }
+
+    .chat-field {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px 10px 18px;
+      background: #fff;
+      border: 1.5px solid var(--mc-border-strong);
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      transition: border-color 0.15s;
+    }
+    .chat-field:focus-within {
+      border-color: var(--sparkle);
+      box-shadow: 0 4px 20px rgba(139,92,246,0.12);
+    }
+    .chat-sparkle {
+      color: var(--sparkle); font-size: 16px;
+    }
+    .chat-field input {
+      flex: 1; background: transparent; border: none; outline: none;
+      font-family: var(--mc-font); font-size: 14px; color: var(--mc-text);
+      padding: 6px 0;
+    }
+    .chat-send {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--mc-wa-green) 0%, var(--agent-blue) 100%);
+      color: #fff; border: none;
+      cursor: pointer; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(91,158,255,0.25);
+    }
+    .chat-send:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(91,158,255,0.3); }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-4px); opacity: 1; } }
+    @keyframes avatarPulse {
+      0%, 100% { box-shadow: 0 2px 8px rgba(91,158,255,0.25); }
+      50% { box-shadow: 0 4px 18px rgba(139,92,246,0.5); }
+    }
+
+    /* Mode switcher */
+    .mode-switch {
+      position: fixed; bottom: 88px; right: 24px;
+      background: #fff; border: 1px solid var(--mc-border);
+      border-radius: 999px; padding: 4px;
+      display: flex; gap: 2px;
+      box-shadow: var(--mc-shadow-lg);
+      z-index: 200;
+    }
+    .mode-btn {
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      border: none; background: transparent;
+      color: var(--mc-text-secondary);
+    }
+    .mode-btn.active { background: var(--mc-text); color: #fff; }
+
+    .muted { color: var(--mc-text-secondary); }
+    .small { font-size: 12px; }
+    .mono { font-family: var(--mc-mono); }
+
+    @media (max-width: 960px) {
+      .snapshot-card { grid-template-columns: 1fr; gap: 12px; }
+      .snap-kpis { grid-template-columns: repeat(2, 1fr); }
+      .iviz-grid { grid-template-columns: repeat(2, 1fr); }
+      .mode-switch { bottom: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="brand-bar"></div>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-row">
+        <div class="freddie"></div>
+        <div style="font-weight: 700; font-size: 16px;">Mailchimp</div>
+      </div>
+
+      <button class="create-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Create
+      </button>
+
+      <ul class="nav">
+        <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Home</li>
+        <li class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-7v16l-18-4z"/></svg>Campaigns</li>
+        <ul class="nav-sub"><li class="nav-item active">WhatsApp reports</li><li class="nav-item">Campaign Manager</li></ul>
+        <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Automations</li>
+        <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</li>
+        <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>Forms</li>
+        <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 12 0v2"/></svg>Audience</li>
+        <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</li>
+        <ul class="nav-sub"><li class="nav-item">Audience analytics</li><li class="nav-item">Conversion insights</li><li class="nav-item">Custom reports</li></ul>
+        <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16"/></svg>Content</li>
+        <li class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Integrations</li>
+      </ul>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="topbar">
+        <div class="page-title">WhatsApp report <span class="mode-label">◈ Agent mode</span></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          Search Mailchimp
+        </div>
+        <button class="expert-btn">Live expert help</button>
+      </div>
+
+      <!-- ====== Must-Have Snapshot (top zone) ====== -->
+      <div class="snapshot">
+        <div class="snapshot-card">
+          <div class="snap-header">
+            <div class="snap-title">Campaign snapshot</div>
+            <div class="snap-campaign">The Fall Edit<span class="chevron">▾</span></div>
+            <div class="snap-meta">Sent Oct 14 · 12,450 recipients · <span class="mono">fall_edit_v2</span></div>
+            <div class="snap-funnel" style="margin-top: 10px;">
+              <div class="snap-stage"><div class="snap-stage-bar" style="height: 46px; background: var(--chart-blue);"></div><div class="snap-stage-label">Sent</div><div class="snap-stage-value">12.4K</div></div>
+              <div class="snap-stage"><div class="snap-stage-bar" style="height: 44px; background: #338fd8;"></div><div class="snap-stage-label">Del</div><div class="snap-stage-value">12.1K</div></div>
+              <div class="snap-stage"><div class="snap-stage-bar" style="height: 37px; background: #5dafe0;"></div><div class="snap-stage-label">Read</div><div class="snap-stage-value">9.8K</div></div>
+              <div class="snap-stage"><div class="snap-stage-bar" style="height: 15px; background: var(--chart-teal);"></div><div class="snap-stage-label">Click</div><div class="snap-stage-value">3.1K</div></div>
+              <div class="snap-stage"><div class="snap-stage-bar" style="height: 7px; background: var(--mc-wa-green);"></div><div class="snap-stage-label">Conv</div><div class="snap-stage-value">1.7K</div></div>
+            </div>
+          </div>
+          <div class="snap-kpis">
+            <div class="snap-kpi">
+              <div class="snap-kpi-label">Read rate</div>
+              <div class="snap-kpi-value">81.0%</div>
+              <div class="snap-kpi-trend trend-up">▲ 12.4pp vs industry</div>
+            </div>
+            <div class="snap-kpi">
+              <div class="snap-kpi-label">CTR</div>
+              <div class="snap-kpi-value">32.1%</div>
+              <div class="snap-kpi-trend trend-up">▲ 4.2pp vs last</div>
+            </div>
+            <div class="snap-kpi">
+              <div class="snap-kpi-label">Revenue</div>
+              <div class="snap-kpi-value">$48.2K</div>
+              <div class="snap-kpi-trend trend-up">▲ 18.3%</div>
+            </div>
+            <div class="snap-kpi">
+              <div class="snap-kpi-label">ROWS</div>
+              <div class="snap-kpi-value">8.4×</div>
+              <div class="snap-kpi-trend trend-up">▲ 1.2× vs last</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== Conversation zone ====== -->
+      <div class="conversation-zone">
+        <div class="conversation" id="conversation">
+          <div class="conv-inner" id="conv-inner">
+            <!-- Agent will inject the proactive briefing on load -->
+          </div>
+        </div>
+
+        <!-- Chat input -->
+        <div class="chat-input-zone">
+          <div class="chat-wrap">
+            <div class="starter-chips" id="starter-chips">
+              <span class="starter-label">Or try:</span>
+              <button class="starter-chip" data-quick="top-performers">What drove the $48K?</button>
+              <button class="starter-chip" data-quick="churn-list">Who is at churn risk?</button>
+              <button class="starter-chip" data-quick="save-money">Where can we save?</button>
+              <button class="starter-chip" data-quick="compare">Compare to last campaign</button>
+            </div>
+            <div class="chat-field">
+              <span class="chat-sparkle">✦</span>
+              <input id="chat-input" placeholder="Ask anything about this campaign...">
+              <button class="chat-send" id="chat-send">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode switcher -->
+  <div class="mode-switch">
+    <a href="../prototype-1-classic/" style="text-decoration: none;"><button class="mode-btn">① Classic</button></a>
+    <a href="../prototype-2-hybrid/" style="text-decoration: none;"><button class="mode-btn">② Hybrid Sparkle</button></a>
+    <button class="mode-btn active">③ Full Agent</button>
+  </div>
+
+  <script>
+    // ===================== Agent response registry =====================
+    const RESPONSES = {
+      briefing: {
+        headline: 'Morning, Deepak. Here are the 3 things you should know about The Fall Edit.',
+        body: `Campaign is <b>outperforming</b> — on pace for <b>22% lift vs. average</b>. But two issues need attention today: one critical template quality spike, one send-time miss in Indonesia. I\'ve drafted action-ready fixes for both.`,
+        insights: [
+          { severity: 'critical', icon: '⚡', iconClass: 'ins-critical', title: 'flash_deal_v1 block rate spike', text: '4.2% vs 1.75% baseline. Meta will auto-pause if next send exceeds 4%. Fix: pause template now.', chip: 'pause-flash' },
+          { severity: 'warning',  icon: '⚠', iconClass: 'ins-warning',  title: 'Indonesia read rate down 8.2pp', text: 'Sends landing at 2am local. Fix: shift to 9am local (recovers ~4pp). One-click apply.', chip: 'fix-indonesia' },
+          { severity: 'success',  icon: '✓', iconClass: 'ins-success',  title: 'Conversion pacing +22% vs. average', text: '1,718 conversions at 72hr vs. 1,212 avg. Opportunity: capture this for the Q4 review.', chip: 'draft-update' }
+        ],
+        quickActions: [
+          { label: 'Why did flash_deal_v1 decline?', quick: 'why-flash-decline' },
+          { label: 'Pause flash_deal_v1', quick: 'pause-flash', action: true },
+          { label: 'Apply Indonesia send-time fix', quick: 'fix-indonesia', action: true },
+          { label: 'Draft the exec update', quick: 'draft-update' }
+        ]
+      },
+      'why-flash-decline': {
+        serif: 'flash_deal_v1 is in a quality death spiral.',
+        body: `I traced the decline through four tools — quality rating, block reasons, sentiment analysis, and template diff.<br><br>
+          Root cause: the <b>Oct 9 revision</b> added a harder sell ("Last chance — buy now") and a second button. Block rate has risen every send since: <b>1.4% → 1.7% → 2.2% → 3.2% → 4.2%</b>. Reply sentiment turned <b>-23 points</b> negative. Meta\'s auto-pause threshold is 4%.`,
+        viz: { type: 'bars', title: 'Block rate trend — last 5 sends', data: [
+          { label: 'Send 1 (Oct 2)',  pct: 35,  color: 'var(--mc-success)', value: '1.4%' },
+          { label: 'Send 2 (Oct 5)',  pct: 42,  color: 'var(--mc-success)', value: '1.7%' },
+          { label: 'Send 3 (Oct 9)',  pct: 55,  color: 'var(--mc-warning)', value: '2.2%' },
+          { label: 'Send 4 (Oct 12)', pct: 80,  color: 'var(--mc-warning)', value: '3.2%' },
+          { label: 'Send 5 (Oct 14)', pct: 100, color: 'var(--mc-danger)',  value: '4.2%' }
+        ]},
+        quickActions: [
+          { label: 'Pause flash_deal_v1', quick: 'pause-flash', action: true },
+          { label: 'Roll back to Oct 5 version', quick: 'rollback-flash', action: true },
+          { label: 'Show me the template diff', quick: 'template-diff' },
+          { label: 'What replacement should I use?', quick: 'suggest-replacement' }
+        ]
+      },
+      'pause-flash': {
+        body: `Done. <b>flash_deal_v1 has been paused</b> — no further sends until you un-pause. I\'ve also queued a rollback candidate from Oct 5 (the last High-quality version) and a draft replacement focused on softer urgency copy.<br><br>
+          Expected impact: quality rating recovers to Medium within 48 hours; Tier-4 eligibility remains on track.`,
+        insights: [
+          { severity: 'success', icon: '✓', iconClass: 'ins-success', title: 'Template paused', text: 'flash_deal_v1 · effective immediately · 0 sends scheduled', chip: 'noop' }
+        ],
+        quickActions: [
+          { label: 'Use Oct 5 rollback', quick: 'rollback-flash', action: true },
+          { label: 'Review draft replacement', quick: 'suggest-replacement' },
+          { label: 'Next issue: Indonesia', quick: 'fix-indonesia' }
+        ]
+      },
+      'fix-indonesia': {
+        body: `Done. <b>Send time for Indonesia segment shifted</b> from 2am to <b>Thu 9:15am local</b>. Expected recovery: <b>+4.2pp read rate</b> (69.8% → ~74%). No other segments affected.<br><br>
+          I\'ll monitor the next send and report back if the lift lands outside the expected 3.5–5pp range.`,
+        viz: { type: 'metric-grid', data: [
+          { label: 'Old time',   value: 'Tue 2am',    sub: 'local Indonesia' },
+          { label: 'New time',   value: 'Thu 9:15am', sub: 'local Indonesia' },
+          { label: 'Expected lift', value: '+4.2pp',  sub: 'read rate' },
+          { label: 'Next send',  value: 'Oct 17',     sub: 'monitoring' }
+        ]},
+        quickActions: [
+          { label: 'Apply to other low-performing geos', quick: 'global-sendtime' },
+          { label: 'Schedule follow-up review', quick: 'schedule-review' },
+          { label: 'Next issue: exec update', quick: 'draft-update' }
+        ]
+      },
+      'draft-update': {
+        serif: 'Here\'s a draft for the Q4 exec review.',
+        body: `<div style="background: var(--mc-bg); border: 1px dashed var(--mc-border-strong); border-radius: 8px; padding: 14px; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--mc-text);">
+          <b>WhatsApp Q4 update — The Fall Edit</b><br><br>
+          <b>Headline:</b> The Fall Edit is pacing <b>+22% vs. average</b>, with $48K attributed revenue at the 72-hour mark (vs. $39K average).<br><br>
+          <b>What\'s working:</b> Audience mix tilted toward VIP/Engaged (48% vs. 32%) and hero-image load time under 1s. Read rate at <b>81%</b> — 12pp above industry. ROWS at <b>8.4×</b>, best of the year.<br><br>
+          <b>Risks addressed this morning:</b> Paused flash_deal_v1 (block rate spike); shifted Indonesia send time (read rate miss).<br><br>
+          <b>What\'s next:</b> Launching save-flow for 612 high-risk churn contacts; scrubbing 842 inactive contacts to reclaim $48/mo.
+        </div>`,
+        quickActions: [
+          { label: 'Send to Slack #growth', quick: 'send-slack', action: true },
+          { label: 'Email to Chloe (VP)', quick: 'send-email', action: true },
+          { label: 'Rewrite shorter', quick: 'draft-update-short' },
+          { label: 'Add a revenue chart', quick: 'draft-update-chart' }
+        ]
+      },
+      'draft-update-short': {
+        body: `Shorter version:<br><br>
+          <div style="background: var(--mc-bg); border: 1px dashed var(--mc-border-strong); border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.6;">
+          The Fall Edit is <b>+22%</b> vs. average at the 72-hour mark — $48K revenue, 81% read rate, 8.4× ROWS (best of year). Two risks caught and fixed this morning: paused a template at quality risk; shifted Indonesia send time. Next: save-flow for 612 churn-risk contacts.
+          </div>`,
+        quickActions: [
+          { label: 'Send to Slack #growth', quick: 'send-slack', action: true },
+          { label: 'Add a revenue chart', quick: 'draft-update-chart' }
+        ]
+      },
+      'top-performers': {
+        serif: '$48.2K — and 72% of it came from five products.',
+        body: `Revenue concentrates sharply. The <b>Linen throw pillow</b> alone drove <b>$8.2K from 287 orders</b> — 17% of total. The top 5 products together account for <b>$32.8K (72%)</b>. The long-tail ($15.4K) is spread across 42 other products.<br><br>
+          Segment-wise, <b>VIP</b> delivered $17.4K / 36% on just 10% of sends (14.4× ROWS). <b>Engaged</b> delivered $18.7K / 39%.`,
+        viz: { type: 'bars', title: 'Revenue by product (top 5)', data: [
+          { label: 'Linen throw pillow', pct: 100, color: 'var(--chart-blue)',   value: '$8,200' },
+          { label: 'Velvet armchair',    pct: 87,  color: 'var(--chart-purple)', value: '$7,140' },
+          { label: 'Brass floor lamp',   pct: 80,  color: 'var(--chart-pink)',   value: '$6,560' },
+          { label: 'Wool throw blanket', pct: 68,  color: 'var(--mc-success)',   value: '$5,590' },
+          { label: 'Ceramic vase set',   pct: 65,  color: 'var(--chart-teal)',   value: '$5,300' }
+        ]},
+        quickActions: [
+          { label: 'Top products by segment', quick: 'top-by-segment' },
+          { label: 'What\'s driving Linen pillow?', quick: 'linen-deep' },
+          { label: 'Suggest a follow-up campaign', quick: 'suggest-campaign' }
+        ]
+      },
+      'churn-list': {
+        body: `<b>1,842 contacts</b> are predicted to unsubscribe in the next 30 days. <b>612 are High risk</b> — they need a save-flow intervention within 7 days.<br><br>
+          Revenue impact if we lose them: <b>-$3,840/mo</b>. Save-flow historical conversion rate is 23%, so a $480 investment in win-back messages would likely recover ~$880/mo. Net positive.`,
+        viz: { type: 'metric-grid', data: [
+          { label: 'At risk',       value: '1,842', sub: 'next 30 days' },
+          { label: 'High risk',     value: '612',   sub: 'act ≤ 7 days' },
+          { label: 'Revenue risk',  value: '$3,840/mo', sub: 'historical' },
+          { label: 'Save-flow CVR', value: '23%',   sub: 'last 90d' }
+        ]},
+        quickActions: [
+          { label: 'Launch save-flow for 612', quick: 'launch-saveflow', action: true },
+          { label: 'Export full list', quick: 'export-churn' },
+          { label: 'Show save-flow template', quick: 'saveflow-template' }
+        ]
+      },
+      'save-money': {
+        serif: '$960/mo in savings — with only $42/mo in revenue risk.',
+        body: `Three optimizations surface from the data:<br><br>
+          <b>1. Scrub 842 inactive contacts</b> (90+ days no engagement) — saves <b>$48/mo</b> in fees, lifts delivery rate 0.4pp, risks $12/mo in historical revenue.<br>
+          <b>2. Cut At-risk segment frequency by 50%</b> — saves <b>$420/mo</b>, risks $18/mo (ROWS only 1.6×).<br>
+          <b>3. Move fatigued cohort (6+ msgs/wk) to low-frequency</b> — saves <b>$492/mo</b>, risks $12/mo, prevents ~25 unsubs/month.`,
+        viz: { type: 'metric-grid', data: [
+          { label: 'Total savings',  value: '$960/mo', sub: '17% of spend' },
+          { label: 'Revenue risk',   value: '$42/mo',  sub: '4% of savings' },
+          { label: 'Net benefit',    value: '$918/mo', sub: '$11K/yr' },
+          { label: 'Effort',         value: 'Low',     sub: '3 one-click' }
+        ]},
+        quickActions: [
+          { label: 'Apply all 3 optimizations', quick: 'apply-savings', action: true },
+          { label: 'Review one-by-one', quick: 'review-savings' },
+          { label: 'Explain #2 more', quick: 'explain-atrisk' }
+        ]
+      },
+      compare: {
+        serif: 'Ahead on every metric vs. The Autumn Edit.',
+        body: `Compared to <b>The Autumn Edit (Sept 30)</b>:<br>
+          Read rate <b>+3.2pp</b> (77.8% → 81.0%), Click rate <b>+4.2pp</b> (27.9% → 32.1%), Conversion <b>+2.1pp</b> (15.6% → 17.7%), ROWS <b>+1.2×</b> (7.2× → 8.4×).<br><br>
+          Most of the lift is <b>segment mix</b> — we tilted VIP+Engaged share by 11pp. Pattern to keep: front-load engaged cohorts when revenue matters.`,
+        viz: { type: 'bars', title: 'This vs. Autumn Edit', data: [
+          { label: 'Read rate',  pct: 100, color: 'var(--chart-blue)',   value: '81% vs 78%' },
+          { label: 'Click rate', pct: 80,  color: 'var(--chart-purple)', value: '32% vs 28%' },
+          { label: 'Conv rate',  pct: 55,  color: 'var(--chart-pink)',   value: '18% vs 16%' },
+          { label: 'ROWS',       pct: 70,  color: 'var(--mc-success)',   value: '8.4× vs 7.2×' }
+        ]},
+        quickActions: [
+          { label: 'What changed in segment mix?', quick: 'segment-mix' },
+          { label: 'Apply winning patterns to next send', quick: 'apply-patterns' },
+          { label: 'Compare to last 4 campaigns', quick: 'compare-full' }
+        ]
+      },
+      'launch-saveflow': {
+        body: `Save-flow launched for <b>612 high-risk contacts</b>. Here\'s what will send:<br><br>
+          <b>Day 1</b>: Re-engagement offer — 15% off, single button CTA.<br>
+          <b>Day 4</b>: Product recommendation from last browsed category.<br>
+          <b>Day 7</b>: Softer "We\'d miss you" message with easy unsubscribe option.<br><br>
+          I\'ll monitor and report conversion at the 14-day mark. Expected outcome: ~141 contacts saved ($880/mo recovered).`,
+        quickActions: [
+          { label: 'Adjust the offer', quick: 'adjust-offer' },
+          { label: 'Review day-by-day messages', quick: 'review-flow' }
+        ]
+      },
+      'send-slack': {
+        body: `Posted to <b>#growth</b> at 9:43am.<br><br>
+          <div style="background: var(--mc-bg); border-left: 3px solid var(--mc-wa-green); padding: 10px 14px; border-radius: 6px; margin-top: 6px; font-size: 12px;">
+          <b>You</b> · 9:43am<br>
+          The Fall Edit is pacing +22% vs. average...
+          </div>`,
+        quickActions: [
+          { label: 'Also send to Email to Chloe', quick: 'send-email', action: true },
+          { label: 'Back to the campaign', quick: 'noop' }
+        ]
+      },
+      'send-email': {
+        body: `Email drafted to <b>Chloe Tan (VP Marketing)</b>.<br><br>Subject: <i>WhatsApp Q4 Update — The Fall Edit (+22% pace)</i>.<br>Draft saved — opens in your client when you click send.`,
+        quickActions: [
+          { label: 'Add a chart to the email', quick: 'email-chart' },
+          { label: 'Also CC Marcus', quick: 'email-cc' }
+        ]
+      },
+      'rollback-flash': {
+        body: `Rolled <b>flash_deal_v1</b> back to the <b>Oct 5 version</b>. Old copy ("Don\'t miss out — shop the deals") restored; the second button removed. Template resubmitted to Meta for approval — typically 15 minutes.<br><br>
+          I\'ll notify you when it\'s approved.`,
+        quickActions: [
+          { label: 'What else should I change in the template?', quick: 'template-diff' },
+          { label: 'Back to briefing', quick: 'briefing' }
+        ]
+      },
+      'template-diff': {
+        body: `Diff from <b>Oct 5 → Oct 9 revision</b> (the inflection point):<br><br>
+          <div style="font-family: var(--mc-mono); font-size: 12px; background: var(--mc-bg); padding: 10px 14px; border-radius: 6px; line-height: 1.7;">
+          <span style="background:#fadcd4; color: var(--mc-danger-text); padding: 0 2px;">- Don\'t miss out — shop the deals</span><br>
+          <span style="background:#d1e9ce; color: var(--mc-success-text); padding: 0 2px;">+ Last chance — buy now before they\'re gone</span><br><br>
+          <span style="background:#d1e9ce; color: var(--mc-success-text); padding: 0 2px;">+ [Button] "View deals"</span><br>
+          <span style="background:#d1e9ce; color: var(--mc-success-text); padding: 0 2px;">+ [Button] "Claim offer"</span>
+          </div>
+          <br>The copy shift from invitational to urgency-pressure is the likely trigger. WhatsApp users self-report the latter as more "spammy" in our sentiment analysis.`,
+        quickActions: [
+          { label: 'Rollback the change', quick: 'rollback-flash', action: true },
+          { label: 'Apply learnings to other templates', quick: 'apply-learnings' }
+        ]
+      },
+      'suggest-replacement': {
+        body: `Here\'s a candidate replacement. Softer urgency, single button:<br><br>
+          <div style="background: rgba(37,211,102,0.06); border: 1px solid rgba(37,211,102,0.2); border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5;">
+          👋 Hey {{first_name}} — the pieces you starred are almost out.<br><br>
+          We\'ve held the last ones for your style profile until Sunday.<br><br>
+          [Button: See what\'s left]
+          </div>
+          <br>Expected quality rating: <b>High</b>. Projected block rate: <b>0.8–1.4%</b>.`,
+        quickActions: [
+          { label: 'Use this replacement', quick: 'use-replacement', action: true },
+          { label: 'Generate 3 variants', quick: 'variant-replacement' }
+        ]
+      },
+      'apply-savings': {
+        body: `All 3 optimizations applied:<br><br>
+          <b>✓</b> 842 inactive contacts moved to archive — fees reduced $48/mo.<br>
+          <b>✓</b> At-risk segment frequency reduced 50% — fees reduced $420/mo.<br>
+          <b>✓</b> 384 fatigued contacts moved to low-frequency segment — fees reduced $492/mo.<br><br>
+          <b>Total saved: $960/mo ($11,520/yr)</b>. I\'ll watch revenue for the next 30 days and flag if the -$42/mo projection diverges by more than 2×.`,
+        quickActions: [
+          { label: 'Schedule a 30-day check-in', quick: 'schedule-review', action: true },
+          { label: 'Back to briefing', quick: 'briefing' }
+        ]
+      },
+      noop: {
+        body: `Got it. What else can I help with?`,
+        quickActions: [
+          { label: 'Show me top opportunities', quick: 'top-performers' },
+          { label: 'Where can we save?', quick: 'save-money' },
+          { label: 'Compare to last campaign', quick: 'compare' }
+        ]
+      },
+      // Fallback for anything else
+      fallback: {
+        body: `Good question. In the live product, I\'d orchestrate across ~20 analytical tools to answer this — retrieve the relevant metrics, run the anomaly checks, synthesize a narrative, and suggest actions.<br><br>
+          For this prototype, try one of the ready-made prompts below.`,
+        quickActions: [
+          { label: 'Why did flash_deal_v1 decline?', quick: 'why-flash-decline' },
+          { label: 'Where can we save?', quick: 'save-money' },
+          { label: 'Who is at churn risk?', quick: 'churn-list' },
+          { label: 'Draft the exec update', quick: 'draft-update' }
+        ]
+      }
+    };
+
+    // ===================== Rendering =====================
+    const convInner = document.getElementById('conv-inner');
+    const conversation = document.getElementById('conversation');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+
+    function scrollToBottom() {
+      setTimeout(() => { conversation.scrollTop = conversation.scrollHeight; }, 60);
+    }
+
+    function renderViz(viz) {
+      if (!viz) return '';
+      let html = `<div class="inline-viz"><div class="inline-viz-title">${viz.title || 'Chart'}</div>`;
+      if (viz.type === 'bars') {
+        html += `<div class="iviz-bars">`;
+        viz.data.forEach(d => {
+          html += `
+            <div class="iviz-bar-row">
+              <div>${d.label}</div>
+              <div class="iviz-track"><div class="iviz-fill" style="width:${d.pct}%; background:${d.color};"></div></div>
+              <div class="iviz-value">${d.value}</div>
+            </div>`;
+        });
+        html += `</div>`;
+      } else if (viz.type === 'metric-grid') {
+        html += `<div class="iviz-grid">`;
+        viz.data.forEach(m => {
+          html += `
+            <div class="iviz-metric">
+              <div class="iviz-metric-label">${m.label}</div>
+              <div class="iviz-metric-value">${m.value}</div>
+              <div class="iviz-metric-sub">${m.sub || ''}</div>
+            </div>`;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function renderInsights(insights) {
+      if (!insights || !insights.length) return '';
+      let html = '<div class="insight-list">';
+      insights.forEach(ins => {
+        html += `
+          <div class="inline-insight ${ins.severity}" ${ins.chip ? `data-quick="${ins.chip}"` : ''}>
+            <div class="inline-insight-icon ${ins.iconClass}">${ins.icon}</div>
+            <div class="inline-insight-body">
+              <div class="inline-insight-title">${ins.title}</div>
+              <div class="inline-insight-text">${ins.text}</div>
+              ${ins.chip ? '<div class="inline-insight-cta">Ask about this →</div>' : ''}
+            </div>
+          </div>`;
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function renderQuickActions(actions) {
+      if (!actions || !actions.length) return '';
+      let html = '<div class="quick-actions"><span class="qa-label">Next</span>';
+      actions.forEach(a => {
+        html += `<button class="qa-chip ${a.action ? 'action' : ''}" data-quick="${a.quick}">${a.label}</button>`;
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function appendUserMessage(text) {
+      const node = document.createElement('div');
+      node.className = 'msg-user';
+      node.innerHTML = `<div class="msg-user-bubble">${text}</div>`;
+      convInner.appendChild(node);
+      scrollToBottom();
+    }
+
+    function appendAgentMessage(response, proactive = false) {
+      const thinkingNode = document.createElement('div');
+      thinkingNode.className = 'msg-agent';
+      thinkingNode.innerHTML = `
+        <div class="agent-avatar thinking">A</div>
+        <div class="msg-body">
+          <div class="msg-header"><span class="msg-author">Analytics Agent</span><span>thinking</span></div>
+          <div class="typing"><span></span><span></span><span></span></div>
+        </div>`;
+      convInner.appendChild(thinkingNode);
+      scrollToBottom();
+
+      setTimeout(() => {
+        convInner.removeChild(thinkingNode);
+        const node = document.createElement('div');
+        node.className = 'msg-agent';
+
+        let headerHtml = `<span class="msg-author">Analytics Agent</span>`;
+        if (proactive) headerHtml += `<span class="proactive-pill">⚡ Proactive briefing</span>`;
+        headerHtml += `<span>· just now</span>`;
+
+        let contentHtml = '';
+        if (response.serif) contentHtml += `<span class="serif">${response.serif}</span>`;
+        if (response.headline) contentHtml += `<span class="serif">${response.headline}</span>`;
+        if (response.body) contentHtml += response.body;
+
+        node.innerHTML = `
+          <div class="agent-avatar">A</div>
+          <div class="msg-body">
+            <div class="msg-header">${headerHtml}</div>
+            <div class="msg-content">
+              ${contentHtml}
+              ${renderInsights(response.insights)}
+              ${renderViz(response.viz)}
+              ${renderQuickActions(response.quickActions)}
+            </div>
+          </div>`;
+        convInner.appendChild(node);
+        scrollToBottom();
+      }, proactive ? 300 : 700 + Math.random() * 600);
+    }
+
+    function handleQuick(quickId) {
+      const r = RESPONSES[quickId] || RESPONSES.fallback;
+      // Find a label — look in the most recent rendered quickActions for a matching quick id,
+      // otherwise synthesize from the registry body/serif
+      let label = quickId.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+      const lastChip = [...document.querySelectorAll(`[data-quick="${quickId}"]`)].pop();
+      if (lastChip && lastChip.textContent.trim()) label = lastChip.textContent.trim();
+      appendUserMessage(label);
+      appendAgentMessage(r, false);
+    }
+
+    // Initial proactive briefing
+    window.addEventListener('load', () => {
+      appendAgentMessage(RESPONSES.briefing, true);
+    });
+
+    // Chip click delegation
+    document.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-quick]');
+      if (chip) {
+        const id = chip.dataset.quick;
+        if (id === 'noop') return;
+        handleQuick(id);
+      }
+    });
+
+    // Chat send
+    function sendChat() {
+      const v = chatInput.value.trim();
+      if (!v) return;
+      chatInput.value = '';
+      appendUserMessage(v);
+      // Simple keyword matching for a few common intents
+      const low = v.toLowerCase();
+      let id = 'fallback';
+      if (low.includes('churn') || low.includes('unsub')) id = 'churn-list';
+      else if (low.includes('save') || low.includes('waste') || low.includes('cost')) id = 'save-money';
+      else if (low.includes('compare') || low.includes('previous') || low.includes('last')) id = 'compare';
+      else if (low.includes('flash') || low.includes('decline') || low.includes('pause')) id = 'why-flash-decline';
+      else if (low.includes('indonesia') || low.includes('send time')) id = 'fix-indonesia';
+      else if (low.includes('exec') || low.includes('draft') || low.includes('update')) id = 'draft-update';
+      else if (low.includes('revenue') || low.includes('48') || low.includes('what drove')) id = 'top-performers';
+      appendAgentMessage(RESPONSES[id] || RESPONSES.fallback, false);
+    }
+
+    chatSend.addEventListener('click', sendChat);
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+  </script>
+</body>
+</html>
